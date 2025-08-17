@@ -126,9 +126,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  A progressão salarial fundamenta-se na gestão estratégica dos
-                  recursos, buscando a equidade entre os colaboradores e a
-                  otimização do orçamento disponível.
+                A progressão salarial fundamenta-se na gestão estratégica dos recursos, buscando a equidade entre os colaboradores e a otimização do orçamento disponível.
                 </p>
               </CardContent>
             </Card>
@@ -149,7 +147,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Otimização (25%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses, e nula para recém-promovidos ou colaboradores que excederam 18 meses sem progressão.
+                      A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.
                     </p>
                   </div>
                   <div>
@@ -188,7 +186,7 @@ export default function Home() {
                 icon: <Target />,
                 title: "Otimização",
                 weight: "25%",
-                desc: "A pontuação é atribuída com base no tempo desde a última progressão, com pesos diferentes: 12 meses (peso 1), 6 meses (peso 0,5) e 0 ou 18 meses (peso 0).",
+                desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.",
               },
               {
                 icon: <LineChart />,
