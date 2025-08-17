@@ -96,10 +96,9 @@ export default function Home() {
       </header>
 
       <Tabs defaultValue="regras" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+        <TabsList className="grid w-full grid-cols-3 md:grid-cols-3 h-auto">
           <TabsTrigger value="regras">Regras</TabsTrigger>
           <TabsTrigger value="criterios">Critérios</TabsTrigger>
-          <TabsTrigger value="exemplos">Exemplos</TabsTrigger>
           <TabsTrigger value="ranking">Ranking</TabsTrigger>
         </TabsList>
         <TabsContent value="regras" className="mt-6">
@@ -227,49 +226,6 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </TabsContent>
-        <TabsContent value="exemplos" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Dados dos Grupos de Exemplo</CardTitle>
-              <CardDescription>
-                Exemplo prático com 5 grupos de 4 pessoas cada, mostrando as
-                notas por critério e a nota ponderada final
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Grupo</TableHead>
-                      <TableHead>Colaborador</TableHead>
-                      <TableHead>Otimização (25%)</TableHead>
-                      <TableHead>Distorções (35%)</TableHead>
-                      <TableHead>Desempenho (20%)</TableHead>
-                      <TableHead>Participação (20%)</TableHead>
-                      <TableHead>Tempo Casa</TableHead>
-                      <TableHead className="font-bold">Nota Ponderada</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {dadosExemploComNotas.map((item, index) => (
-                      <TableRow key={index}>
-                        <TableCell>{item.grupo}</TableCell>
-                        <TableCell>{item.colaborador}</TableCell>
-                        <TableCell>{item.otimizacao}</TableCell>
-                        <TableCell>{item.distorcoes}</TableCell>
-                        <TableCell>{item.desempenho}</TableCell>
-                        <TableCell>{item.participacao}</TableCell>
-                        <TableCell>{item.tempo}</TableCell>
-                        <TableCell className="font-bold">{item.notaPonderada}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </CardContent>
-          </Card>
         </TabsContent>
         <TabsContent value="ranking" className="mt-6">
           <div className="space-y-6">
