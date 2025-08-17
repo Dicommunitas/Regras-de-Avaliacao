@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: "Regras de Avaliação - Progressão Salarial",
-  description: "Sistema transparente e justo para concessão de níveis salariais baseado em critérios objetivos e mérito profissional",
+  description: "Sistema transparente e equitativo para concessão de níveis salariais baseado em critérios objetivos e mérito profissional",
 };
 
 export default function RootLayout({

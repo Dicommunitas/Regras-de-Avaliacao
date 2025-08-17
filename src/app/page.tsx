@@ -73,7 +73,7 @@ export default function Home() {
           Regras de Avaliação de Progressão Salarial
         </h1>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Sistema transparente e justo para concessão de níveis salariais
+          Sistema transparente e equitativo para concessão de níveis salariais
           baseado em critérios objetivos e mérito profissional
         </p>
       </header>
@@ -96,7 +96,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  Estabelecer critérios claros, objetivos e justos para a
+                  Estabelecer critérios claros, objetivos e equitativos para a
                   concessão de nível salarial, respeitando as limitações
                   orçamentárias e evitando discrepâncias entre colaboradores de
                   mesma área e conhecimento técnico.
