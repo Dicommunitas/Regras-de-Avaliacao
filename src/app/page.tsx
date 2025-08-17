@@ -5,11 +5,14 @@ import {
   Award,
   BookOpen,
   Calculator,
+  Download,
   LineChart,
   Target,
+  Upload,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -230,12 +233,24 @@ export default function Home() {
         <TabsContent value="ranking" className="mt-6">
           <div className="space-y-6">
             <Card>
-              <CardHeader>
-                <CardTitle>Ranking Geral</CardTitle>
-                <CardDescription>
-                  Ranking final baseado nas notas ponderadas, com indicação de
-                  quem será contemplado.
-                </CardDescription>
+              <CardHeader className="flex flex-row items-start justify-between">
+                <div>
+                  <CardTitle>Ranking Geral</CardTitle>
+                  <CardDescription>
+                    Ranking final baseado nas notas ponderadas, com indicação de
+                    quem será contemplado.
+                  </CardDescription>
+                </div>
+                <div className="flex space-x-2">
+                  <Button variant="outline">
+                    <Upload className="mr-2 h-4 w-4" />
+                    Importar Dados
+                  </Button>
+                  <Button>
+                    <Download className="mr-2 h-4 w-4" />
+                    Exportar Ranking
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
