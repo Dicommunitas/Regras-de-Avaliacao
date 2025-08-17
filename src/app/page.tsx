@@ -28,41 +28,45 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 81.5 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 85.3 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 83.7 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 83.7 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 89.8 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95, notaPonderada: 88.8 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 89.8 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 81.5 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 85.3 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 83.7 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 83.7 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 }
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 }
 ];
 
 function calcularRanking(dados, limiteOrcamentario = 10) {
     const dadosComNotasCalculadas = dados.map(item => {
         const notaPonderada =
-            item.otimizacao * 0.20 +
-            item.tempo * 0.10 +
-            item.distorcoes * 0.30 +
+            item.otimizacao * 0.25 +
+            item.distorcoes * 0.35 +
             item.desempenho * 0.20 +
             item.participacao * 0.20;
         return { ...item, notaPonderada: parseFloat(notaPonderada.toFixed(1)) };
     });
 
     return dadosComNotasCalculadas
-        .sort((a, b) => b.notaPonderada - a.notaPonderada)
+        .sort((a, b) => {
+            if (b.notaPonderada !== a.notaPonderada) {
+                return b.notaPonderada - a.notaPonderada;
+            }
+            return b.tempo - a.tempo; // Tempo de casa como desempate
+        })
         .map((item, index) => ({
             ...item,
             ranking: index + 1,
@@ -75,6 +79,8 @@ function calcularRanking(dados, limiteOrcamentario = 10) {
 }
 
 const rankingData = calcularRanking(exemploData, 10);
+const dadosExemploComNotas = calcularRanking(exemploData, exemploData.length);
+
 
 export default function Home() {
   return (
@@ -136,26 +142,18 @@ export default function Home() {
               <CardContent>
                 <div className="p-4 bg-muted rounded-lg mb-4">
                   <code className="text-sm text-muted-foreground break-words">
-                    Nota Ponderada = (Otimização × 0.20) + (Tempo de Casa ×
-                    0.10) + (Distorções × 0.30) + (Desempenho × 0.20) +
-                    (Participação × 0.20)
+                    Nota Ponderada = (Otimização × 0.25) + (Distorções × 0.35) + (Desempenho × 0.20) + (Participação × 0.20)
                   </code>
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <h4 className="font-semibold">Otimização (20%)</h4>
+                    <h4 className="font-semibold">Otimização (25%)</h4>
                     <p className="text-muted-foreground text-sm">
                       Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-semibold">Tempo de Casa (10%)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      Valoriza a experiência e o comprometimento do colaborador com a instituição. A pontuação é atribuída com base nos anos de serviço contínuo na empresa.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Distorções (30%)</h4>
+                    <h4 className="font-semibold">Distorções (35%)</h4>
                     <p className="text-muted-foreground text-sm">
                       Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.
                     </p>
@@ -172,6 +170,12 @@ export default function Home() {
                       Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.
                     </p>
                   </div>
+                   <div>
+                    <h4 className="font-semibold">Tempo de Casa (Critério de Desempate)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Valoriza a experiência e o comprometimento do colaborador com a instituição. Em caso de empate na nota ponderada, o colaborador com maior tempo de casa terá prioridade no ranking.
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -183,19 +187,13 @@ export default function Home() {
               {
                 icon: <Target />,
                 title: "Otimização dos 18 meses",
-                weight: "20%",
+                weight: "25%",
                 desc: "Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.",
-              },
-              {
-                icon: <Users />,
-                title: "Tempo de casa",
-                weight: "10%",
-                desc: "Valoriza a experiência e o comprometimento do colaborador com a instituição. A pontuação é atribuída com base nos anos de serviço contínuo na empresa.",
               },
               {
                 icon: <LineChart />,
                 title: "Distorções entre pares",
-                weight: "30%",
+                weight: "35%",
                 desc: "Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.",
               },
               {
@@ -209,6 +207,12 @@ export default function Home() {
                 title: "Participação em capacitações/projetos",
                 weight: "20%",
                 desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+              },
+              {
+                icon: <Users />,
+                title: "Tempo de casa",
+                weight: "Desempate",
+                desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
               },
             ].map((item, index) => (
               <Card key={index}>
@@ -242,24 +246,24 @@ export default function Home() {
                     <TableRow>
                       <TableHead>Grupo</TableHead>
                       <TableHead>Colaborador</TableHead>
-                      <TableHead>Otimização (20%)</TableHead>
-                      <TableHead>Tempo Casa (10%)</TableHead>
-                      <TableHead>Distorções (30%)</TableHead>
+                      <TableHead>Otimização (25%)</TableHead>
+                      <TableHead>Distorções (35%)</TableHead>
                       <TableHead>Desempenho (20%)</TableHead>
                       <TableHead>Participação (20%)</TableHead>
+                      <TableHead>Tempo Casa</TableHead>
                       <TableHead className="font-bold">Nota Ponderada</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {exemploData.map((item, index) => (
+                    {dadosExemploComNotas.map((item, index) => (
                       <TableRow key={index}>
                         <TableCell>{item.grupo}</TableCell>
                         <TableCell>{item.colaborador}</TableCell>
                         <TableCell>{item.otimizacao}</TableCell>
-                        <TableCell>{item.tempo}</TableCell>
                         <TableCell>{item.distorcoes}</TableCell>
                         <TableCell>{item.desempenho}</TableCell>
                         <TableCell>{item.participacao}</TableCell>
+                        <TableCell>{item.tempo}</TableCell>
                         <TableCell className="font-bold">{item.notaPonderada}</TableCell>
                       </TableRow>
                     ))}
@@ -288,6 +292,7 @@ export default function Home() {
                         <TableHead>Grupo</TableHead>
                         <TableHead>Colaborador</TableHead>
                         <TableHead>Nota Ponderada</TableHead>
+                        <TableHead>Tempo Casa</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Motivo Exclusão</TableHead>
                       </TableRow>
@@ -302,6 +307,7 @@ export default function Home() {
                           <TableCell>{item.grupo}</TableCell>
                           <TableCell>{item.colaborador}</TableCell>
                           <TableCell className="font-bold">{item.notaPonderada}</TableCell>
+                          <TableCell>{item.tempo}</TableCell>
                           <TableCell>
                             {item.contemplado ? (
                               <Badge className="bg-green-600 hover:bg-green-700 text-white">
@@ -340,7 +346,9 @@ export default function Home() {
                     colaboradores
                   </li>
                   <li>Mantenha a mesma estrutura de colunas</li>
-                  <li>Ajuste os pesos dos critérios se necessário</li>
+                  <li>
+                    O critério "Tempo de Casa" será usado automaticamente para desempate
+                  </li>
                   <li>
                     Defina o limite orçamentário (número de colaboradores que
                     podem ser contemplados)
