@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -133,12 +134,44 @@ export default function Home() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="p-4 bg-muted rounded-lg">
+                <div className="p-4 bg-muted rounded-lg mb-4">
                   <code className="text-sm text-muted-foreground break-words">
                     Nota Ponderada = (Otimização × 0.20) + (Tempo de Casa ×
                     0.10) + (Distorções × 0.30) + (Desempenho × 0.20) +
                     (Participação × 0.20)
                   </code>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold">Otimização (20%)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Tempo de Casa (10%)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Valoriza a experiência e o comprometimento do colaborador com a instituição. A pontuação é atribuída com base nos anos de serviço contínuo na empresa.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Distorções (30%)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Desempenho (20%)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Reflete a performance individual com base nas avaliações formais de desempenho. Uma nota mínima pode ser exigida como pré-requisito para elegibilidade.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Participação (20%)</h4>
+                    <p className="text-muted-foreground text-sm">
+                      Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
