@@ -153,7 +153,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Distorções (35%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      Busca corrigir desequilíbrios salariais e melhorar a equidade entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada em comparação com pares (profissionais com até 3 anos de diferença de casa que atuem nas mesmas áreas).
+                      Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.
                     </p>
                   </div>
                   <div>
@@ -165,7 +165,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Participação (20%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.
+                      Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não, dependendo do valor agregado por suas iniciativas.
                     </p>
                   </div>
                    <div>
@@ -192,19 +192,19 @@ export default function Home() {
                 icon: <LineChart />,
                 title: "Distorções entre pares",
                 weight: "35%",
-                desc: "Busca corrigir desequilíbrios salariais e melhorar a equidade entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.",
+                desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
               },
               {
                 icon: <Award />,
                 title: "Desempenho técnico e comportamental",
                 weight: "20%",
-                desc: "A performance é baseada na avaliação do GDR, exigindo nota mínima de 75%. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
+                desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
               },
               {
                 icon: <BookOpen />,
                 title: "Participação em capacitações/projetos",
                 weight: "20%",
-                desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+                desc: "Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não.",
               },
               {
                 icon: <Users />,
