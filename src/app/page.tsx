@@ -53,28 +53,29 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Textarea } from "@/components/ui/textarea";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 89, tempo: 5, distorcoes: 73, desempenho: 98, participacao: 67 },
-    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 77, tempo: 3, distorcoes: 89, desempenho: 90, participacao: 85 },
-    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 84, tempo: 8, distorcoes: 73, desempenho: 95, participacao: 82 },
-    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 85, tempo: 10, distorcoes: 78, desempenho: 82, participacao: 87 },
-    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 79, tempo: 2, distorcoes: 95, desempenho: 91, participacao: 90 },
-    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 89, tempo: 6, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 84, tempo: 4, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 87, tempo: 9, distorcoes: 89, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 89, tempo: 12, distorcoes: 87, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 84, tempo: 5, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 89, tempo: 3, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 79, tempo: 11, distorcoes: 95, desempenho: 91, participacao: 90 },
-    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 89, tempo: 1, distorcoes: 73, desempenho: 98, participacao: 67 },
-    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 77, tempo: 6, distorcoes: 89, desempenho: 90, participacao: 85 },
-    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 84, tempo: 8, distorcoes: 73, desempenho: 95, participacao: 82 },
-    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 85, tempo: 4, distorcoes: 78, desempenho: 82, participacao: 87 },
-    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 89, tempo: 9, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 84, tempo: 2, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 }
+    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS' },
+    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 50, tempo: 3, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 100, tempo: 8, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Interno X' },
+    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 100, tempo: 10, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Liderança' },
+    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 50, tempo: 6, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação PMP' },
+    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 100, tempo: 4, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 0, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Y' },
+    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 50, tempo: 9, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 100, tempo: 12, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Gestão Ágil' },
+    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 50, tempo: 5, distorcoes: 100, desempenho: 0, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 100, tempo: 3, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação ITIL' },
+    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 0, tempo: 11, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Z' },
+    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 100, tempo: 1, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 50, tempo: 6, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação Scrum' },
+    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 100, tempo: 8, distorcoes: 50, desempenho: 0, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 100, tempo: 4, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Oratória' },
+    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 50, tempo: 9, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '' },
+    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto W' },
+    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 100, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '' }
 ];
 
 const initialNovoColaboradorState = {
@@ -84,7 +85,8 @@ const initialNovoColaboradorState = {
   tempo: 0,
   distorcoes: 0,
   desempenho: 0,
-  participacao: 0
+  participacao: 0,
+  participacaoDescricao: ''
 };
 
 function calcularRanking(dados, limiteOrcamentario) {
@@ -131,7 +133,7 @@ export default function Home() {
     const { id, value } = e.target;
     setNovoColaborador(prevState => ({
       ...prevState,
-      [id]: id === 'grupo' || id === 'colaborador' ? value : Number(value)
+      [id]: id === 'grupo' || id === 'colaborador' || id === 'participacaoDescricao' ? value : Number(value)
     }));
   };
 
@@ -366,15 +368,15 @@ export default function Home() {
                                 <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(novoColaborador.distorcoes)} className="gap-2">
                                   <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="100" id="distorcoes-100" />
-                                    <Label htmlFor="distorcoes-100">Alta (Nota 100)</Label>
+                                    <Label htmlFor="distorcoes-100">Existe par com 2 níveis ou mais acima dele(a) (Nota 100)</Label>
                                   </div>
                                   <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="50" id="distorcoes-50" />
-                                    <Label htmlFor="distorcoes-50">Média (Nota 50)</Label>
+                                    <Label htmlFor="distorcoes-50">Existe par com 1 nível acima dele(a) (Nota 50)</Label>
                                   </div>
                                   <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="0" id="distorcoes-0" />
-                                    <Label htmlFor="distorcoes-0">Baixa ou Nenhuma (Nota 0)</Label>
+                                    <Label htmlFor="distorcoes-0">Sem pares com níveis acima dele(a) (Nota 0)</Label>
                                   </div>
                                 </RadioGroup>
                               </div>
@@ -384,19 +386,11 @@ export default function Home() {
                                 <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(novoColaborador.desempenho)} className="gap-2">
                                   <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="100" id="desempenho-100" />
-                                    <Label htmlFor="desempenho-100">Acima de 90% (Nota 100)</Label>
-                                  </div>
-                                  <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="85" id="desempenho-85" />
-                                    <Label htmlFor="desempenho-85">Entre 80-90% (Nota 85)</Label>
-                                  </div>
-                                  <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="75" id="desempenho-75" />
-                                    <Label htmlFor="desempenho-75">Entre 75-79% (Nota 75)</Label>
+                                    <Label htmlFor="desempenho-100">Acima ou igual a 75% (Nota 100)</Label>
                                   </div>
                                    <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="0" id="desempenho-0" />
-                                    <Label htmlFor="desempenho-0">Abaixo de 75% (Não elegível - Nota 0)</Label>
+                                    <Label htmlFor="desempenho-0">Abaixo de 75% (Nota 0)</Label>
                                   </div>
                                 </RadioGroup>
                               </div>
@@ -413,6 +407,16 @@ export default function Home() {
                                     <Label htmlFor="participacao-0">Não (Nota 0)</Label>
                                   </div>
                                 </RadioGroup>
+                                {novoColaborador.participacao === 100 && (
+                                  <div className="grid w-full gap-1.5 mt-2">
+                                    <Label htmlFor="participacaoDescricao">Descreva qual:</Label>
+                                    <Textarea 
+                                      id="participacaoDescricao" 
+                                      value={novoColaborador.participacaoDescricao} 
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                )}
                               </div>
                             </div>
                             <DialogFooter>
@@ -530,3 +534,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
