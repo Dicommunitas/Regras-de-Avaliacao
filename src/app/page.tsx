@@ -52,6 +52,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const exemploData = [
     { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 89, tempo: 5, distorcoes: 73, desempenho: 98, participacao: 67 },
@@ -133,6 +134,14 @@ export default function Home() {
       [id]: id === 'grupo' || id === 'colaborador' ? value : Number(value)
     }));
   };
+
+  const handleRadioChange = (id, value) => {
+    setNovoColaborador(prevState => ({
+      ...prevState,
+      [id]: Number(value)
+    }));
+  };
+
 
   const handleAddColaborador = () => {
     setColaboradores(prevColaboradores => [...prevColaboradores, novoColaborador]);
@@ -316,11 +325,11 @@ export default function Home() {
                               Incluir Colaborador
                             </Button>
                           </DialogTrigger>
-                          <DialogContent>
+                          <DialogContent className="max-h-[90vh] overflow-y-auto">
                             <DialogHeader>
                               <DialogTitle>Incluir Novo Colaborador</DialogTitle>
                             </DialogHeader>
-                            <div className="grid gap-4 py-4">
+                            <div className="grid gap-6 py-4">
                               <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="grupo" className="text-right">Grupo</Label>
                                 <Input id="grupo" value={novoColaborador.grupo} onChange={handleInputChange} className="col-span-3" />
@@ -330,24 +339,80 @@ export default function Home() {
                                 <Input id="colaborador" value={novoColaborador.colaborador} onChange={handleInputChange} className="col-span-3" />
                               </div>
                               <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="otimizacao" className="text-right">Otimização</Label>
-                                <Input id="otimizacao" type="number" value={novoColaborador.otimizacao} onChange={handleInputChange} className="col-span-3" />
-                              </div>
-                              <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="tempo" className="text-right">Tempo de Casa</Label>
+                                <Label htmlFor="tempo" className="text-right">Tempo de Casa (anos)</Label>
                                 <Input id="tempo" type="number" value={novoColaborador.tempo} onChange={handleInputChange} className="col-span-3" />
                               </div>
-                              <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="distorcoes" className="text-right">Distorções</Label>
-                                <Input id="distorcoes" type="number" value={novoColaborador.distorcoes} onChange={handleInputChange} className="col-span-3" />
+
+                              <div className="space-y-2">
+                                <Label>Otimização (tempo desde a última contemplação)</Label>
+                                <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(novoColaborador.otimizacao)} className="gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="100" id="otimizacao-100" />
+                                    <Label htmlFor="otimizacao-100">12 meses (Nota 100)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="50" id="otimizacao-50" />
+                                    <Label htmlFor="otimizacao-50">6 meses (Nota 50)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="0" id="otimizacao-0" />
+                                    <Label htmlFor="otimizacao-0">0 ou 18+ meses (Nota 0)</Label>
+                                  </div>
+                                </RadioGroup>
                               </div>
-                              <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="desempenho" className="text-right">Desempenho</Label>
-                                <Input id="desempenho" type="number" value={novoColaborador.desempenho} onChange={handleInputChange} className="col-span-3" />
+                              
+                              <div className="space-y-2">
+                                <Label>Distorções (defasagem salarial)</Label>
+                                <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(novoColaborador.distorcoes)} className="gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="100" id="distorcoes-100" />
+                                    <Label htmlFor="distorcoes-100">Alta (Nota 100)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="50" id="distorcoes-50" />
+                                    <Label htmlFor="distorcoes-50">Média (Nota 50)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="0" id="distorcoes-0" />
+                                    <Label htmlFor="distorcoes-0">Baixa ou Nenhuma (Nota 0)</Label>
+                                  </div>
+                                </RadioGroup>
                               </div>
-                              <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="participacao" className="text-right">Participação</Label>
-                                <Input id="participacao" type="number" value={novoColaborador.participacao} onChange={handleInputChange} className="col-span-3" />
+                              
+                              <div className="space-y-2">
+                                <Label>Desempenho (avaliação GDR)</Label>
+                                <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(novoColaborador.desempenho)} className="gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="100" id="desempenho-100" />
+                                    <Label htmlFor="desempenho-100">Acima de 90% (Nota 100)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="85" id="desempenho-85" />
+                                    <Label htmlFor="desempenho-85">Entre 80-90% (Nota 85)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="75" id="desempenho-75" />
+                                    <Label htmlFor="desempenho-75">Entre 75-79% (Nota 75)</Label>
+                                  </div>
+                                   <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="0" id="desempenho-0" />
+                                    <Label htmlFor="desempenho-0">Abaixo de 75% (Não elegível - Nota 0)</Label>
+                                  </div>
+                                </RadioGroup>
+                              </div>
+
+                              <div className="space-y-2">
+                                <Label>Participação (cursos, certificações, projetos)</Label>
+                                <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(novoColaborador.participacao)} className="gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="100" id="participacao-100" />
+                                    <Label htmlFor="participacao-100">Sim (Nota 100)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="0" id="participacao-0" />
+                                    <Label htmlFor="participacao-0">Não (Nota 0)</Label>
+                                  </div>
+                                </RadioGroup>
                               </div>
                             </div>
                             <DialogFooter>
