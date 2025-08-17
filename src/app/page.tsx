@@ -110,7 +110,7 @@ export default function Home() {
               <CardContent>
                 <p>
                   A progressão salarial fundamenta-se na gestão estratégica dos
-                  recursos, assegurando a equidade entre os colaboradores e a
+                  recursos, buscando a equidade entre os colaboradores e a
                   otimização do orçamento disponível.
                 </p>
               </CardContent>
