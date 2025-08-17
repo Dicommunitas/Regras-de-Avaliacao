@@ -10,6 +10,7 @@ import {
   Target,
   Trash2,
   Users,
+  Plus,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -65,6 +75,16 @@ const exemploData = [
     { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 84, tempo: 2, distorcoes: 95, desempenho: 85, participacao: 87 },
     { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 }
 ];
+
+const initialNovoColaboradorState = {
+  grupo: '',
+  colaborador: '',
+  otimizacao: 0,
+  tempo: 0,
+  distorcoes: 0,
+  desempenho: 0,
+  participacao: 0
+};
 
 function calcularRanking(dados, limiteOrcamentario) {
     if (!dados) {
@@ -97,280 +117,351 @@ function calcularRanking(dados, limiteOrcamentario) {
 export default function Home() {
   const [colaboradores, setColaboradores] = useState(exemploData);
   const [limiteOrcamentario, setLimiteOrcamentario] = useState(10);
+  const [novoColaborador, setNovoColaborador] = useState(initialNovoColaboradorState);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   const rankingData = calcularRanking(colaboradores, limiteOrcamentario);
 
   const handleClearData = () => {
     setColaboradores([]);
   };
 
-  return (
-    <div className="container mx-auto p-4 md:p-8">
-      <header className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">
-          Regras de Avaliação de Progressão Salarial
-        </h1>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Sistema transparente e equitativo para concessão de níveis salariais
-          baseado em critérios objetivos e mérito profissional
-        </p>
-      </header>
+  const handleInputChange = (e) => {
+    const { id, value } = e.target;
+    setNovoColaborador(prevState => ({
+      ...prevState,
+      [id]: id === 'grupo' || id === 'colaborador' ? value : Number(value)
+    }));
+  };
 
-      <Tabs defaultValue="ranking" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 md:grid-cols-3 h-auto">
-          <TabsTrigger value="regras">Regras</TabsTrigger>
-          <TabsTrigger value="criterios">Critérios</TabsTrigger>
-          <TabsTrigger value="ranking">Ranking</TabsTrigger>
-        </TabsList>
-        <TabsContent value="regras" className="mt-6">
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calculator />
-                  Objetivo da Progressão Salarial
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>
-                  Estabelecer critérios claros, objetivos e equitativos para a
-                  concessão de nível salarial, respeitando as limitações
-                  orçamentárias e buscando evitar discrepâncias entre colaboradores de
-                  mesma área e conhecimento técnico.
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Critério Básico</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>
-                A progressão salarial fundamenta-se na gestão estratégica dos recursos, buscando a equidade entre os colaboradores e a otimização do orçamento disponível.
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Metodologia de Cálculo</CardTitle>
-                <CardDescription>
-                  Como é calculada a nota ponderada de cada colaborador
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="p-4 bg-muted rounded-lg mb-4">
-                  <code className="text-sm text-muted-foreground break-words">
-                    Nota Ponderada = (Otimização × 0.25) + (Distorções × 0.35) + (Desempenho × 0.20) + (Participação × 0.20)
-                  </code>
-                </div>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold">Otimização (25%)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Distorções (35%)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Desempenho (20%)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. Para garantir a equidade entre as equipes, as notas dos supervisores são normalizadas, de modo que o colaborador mais bem avaliado de cada grupo receba a mesma pontuação. Caso o candidato principal de um supervisor não atenda ao critério de 12 meses para otimização máxima, o supervisor pode optar por não indicá-lo, aumentando as chances de outros membros de sua equipe.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Participação (20%)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não, dependendo do valor agregado por suas iniciativas.
-                    </p>
-                  </div>
-                   <div>
-                    <h4 className="font-semibold">Tempo de Casa (Critério de Desempate)</h4>
-                    <p className="text-muted-foreground text-sm">
-                      Valoriza a experiência e o comprometimento do colaborador com a instituição. Em caso de empate na nota ponderada, o colaborador com maior tempo de casa terá prioridade no ranking.
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-        <TabsContent value="criterios" className="mt-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: <Target />,
-                title: "Otimização",
-                weight: "25%",
-                desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.",
-              },
-              {
-                icon: <LineChart />,
-                title: "Distorções entre pares",
-                weight: "35%",
-                desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
-              },
-              {
-                icon: <Award />,
-                title: "Desempenho técnico e comportamental",
-                weight: "20%",
-                desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
-              },
-              {
-                icon: <BookOpen />,
-                title: "Participação em capacitações/projetos",
-                weight: "20%",
-                desc: "Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não.",
-              },
-              {
-                icon: <Users />,
-                title: "Tempo de casa",
-                weight: "Desempate",
-                desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
-              },
-            ].map((item, index) => (
-              <Card key={index}>
-                <CardHeader className="flex flex-row items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    {item.icon}
-                    <CardTitle className="text-base">{item.title}</CardTitle>
-                  </div>
-                  <Badge variant="outline">{item.weight}</Badge>
+  const handleAddColaborador = () => {
+    setColaboradores(prevColaboradores => [...prevColaboradores, novoColaborador]);
+    setNovoColaborador(initialNovoColaboradorState);
+    setIsDialogOpen(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
+      <div className="container mx-auto max-w-7xl">
+        <header className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+            Regras de Avaliação de Progressão Salarial
+          </h1>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Sistema transparente e equitativo para concessão de níveis salariais
+            baseado em critérios objetivos e mérito profissional
+          </p>
+        </header>
+
+        <Tabs defaultValue="ranking" className="w-full">
+          <TabsList className="grid w-full grid-cols-3 h-auto">
+            <TabsTrigger value="regras">Regras</TabsTrigger>
+            <TabsTrigger value="criterios">Critérios</TabsTrigger>
+            <TabsTrigger value="ranking">Ranking</TabsTrigger>
+          </TabsList>
+          <TabsContent value="regras" className="mt-6">
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Calculator />
+                    Objetivo da Progressão Salarial
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{item.desc}</p>
+                  <p>
+                    Estabelecer critérios claros, objetivos e equitativos para a
+                    concessão de nível salarial, respeitando as limitações
+                    orçamentárias e buscando evitar discrepâncias entre colaboradores de
+                    mesma área e conhecimento técnico.
+                  </p>
                 </CardContent>
               </Card>
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="ranking" className="mt-6">
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <CardTitle>Ranking Geral</CardTitle>
-                    <CardDescription>
-                      Ranking final baseado nas notas ponderadas, com indicação de
-                      quem será contemplado.
-                    </CardDescription>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Critério Básico</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>
+                  A progressão salarial fundamenta-se na gestão estratégica dos recursos, buscando a equidade entre os colaboradores e a otimização do orçamento disponível.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Metodologia de Cálculo</CardTitle>
+                  <CardDescription>
+                    Como é calculada a nota ponderada de cada colaborador
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="p-4 bg-muted rounded-lg mb-4">
+                    <code className="text-sm text-muted-foreground break-words">
+                      Nota Ponderada = (Otimização × 0.25) + (Distorções × 0.35) + (Desempenho × 0.20) + (Participação × 0.20)
+                    </code>
                   </div>
-                  <div className="flex flex-col space-y-2 w-full sm:w-auto">
-                    <div className="grid w-full max-w-sm items-center gap-1.5">
-                      <Label htmlFor="limite">Limite Orçamentário</Label>
-                      <Input 
-                        type="number" 
-                        id="limite" 
-                        value={limiteOrcamentario} 
-                        onChange={(e) => setLimiteOrcamentario(Number(e.target.value))}
-                        className="w-full sm:w-auto"
-                      />
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold">Otimização (25%)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.
+                      </p>
                     </div>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="destructive" className="w-full sm:w-auto justify-center">
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Limpar Tabela
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Essa ação não pode ser desfeita. Isso irá remover permanentemente todos os dados da tabela.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleClearData}>Confirmar</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                    <div>
+                      <h4 className="font-semibold">Distorções (35%)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Desempenho (20%)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. Para garantir a equidade entre as equipes, as notas dos supervisores são normalizadas, de modo que o colaborador mais bem avaliado de cada grupo receba a mesma pontuação. Caso o candidato principal de um supervisor não atenda ao critério de 12 meses para otimização máxima, o supervisor pode optar por não indicá-lo, aumentando as chances de outros membros de sua equipe.
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Participação (20%)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não, dependendo do valor agregado por suas iniciativas.
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Tempo de Casa (Critério de Desempate)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Valoriza a experiência e o comprometimento do colaborador com a instituição. Em caso de empate na nota ponderada, o colaborador com maior tempo de casa terá prioridade no ranking.
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="w-[80px]">Ranking</TableHead>
-                        <TableHead>Grupo</TableHead>
-                        <TableHead>Colaborador</TableHead>
-                        <TableHead>Nota Ponderada</TableHead>
-                        <TableHead>Tempo de Casa (anos)</TableHead>
-                        <TableHead>Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {rankingData.map((item) => (
-                        <TableRow
-                          key={item.ranking}
-                          className={item.contemplado ? "row-contemplado" : "row-nao-contemplado"}
-                        >
-                          <TableCell className="font-bold">#{item.ranking}</TableCell>
-                          <TableCell>{item.grupo}</TableCell>
-                          <TableCell>{item.colaborador}</TableCell>
-                          <TableCell className="font-bold">{item.notaPonderada}</TableCell>
-                          <TableCell>{item.tempo}</TableCell>
-                          <TableCell>
-                            {item.contemplado ? (
-                              <Badge className="bg-green-600 hover:bg-green-700 text-white">
-                                Contemplado
-                              </Badge>
-                            ) : (
-                              <Badge variant="destructive">
-                                Não Contemplado
-                              </Badge>
-                            )}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+          <TabsContent value="criterios" className="mt-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  icon: <Target />,
+                  title: "Otimização",
+                  weight: "25%",
+                  desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.",
+                },
+                {
+                  icon: <LineChart />,
+                  title: "Distorções entre pares",
+                  weight: "35%",
+                  desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
+                },
+                {
+                  icon: <Award />,
+                  title: "Desempenho técnico e comportamental",
+                  weight: "20%",
+                  desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
+                },
+                {
+                  icon: <BookOpen />,
+                  title: "Participação em capacitações/projetos",
+                  weight: "20%",
+                  desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+                },
+                {
+                  icon: <Users />,
+                  title: "Tempo de casa",
+                  weight: "Desempate",
+                  desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
+                },
+              ].map((item, index) => (
+                <Card key={index}>
+                  <CardHeader className="flex flex-row items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      {item.icon}
+                      <CardTitle className="text-base">{item.title}</CardTitle>
+                    </div>
+                    <Badge variant="outline">{item.weight}</Badge>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+          <TabsContent value="ranking" className="mt-6">
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <div className="flex flex-col gap-4">
+                    <div>
+                      <CardTitle>Ranking Geral</CardTitle>
+                      <CardDescription>
+                        Ranking final baseado nas notas ponderadas, com indicação de
+                        quem será contemplado.
+                      </CardDescription>
+                    </div>
+                    <div className="flex flex-col space-y-2 w-full sm:w-auto">
+                      <div className="grid w-full max-w-sm items-center gap-1.5">
+                        <Label htmlFor="limite">Limite Orçamentário</Label>
+                        <Input 
+                          type="number" 
+                          id="limite" 
+                          value={limiteOrcamentario} 
+                          onChange={(e) => setLimiteOrcamentario(Number(e.target.value))}
+                          className="w-full sm:w-auto"
+                        />
+                      </div>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                          <DialogTrigger asChild>
+                            <Button className="w-full sm:w-auto justify-center">
+                              <Plus className="mr-2 h-4 w-4" />
+                              Incluir Colaborador
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Incluir Novo Colaborador</DialogTitle>
+                            </DialogHeader>
+                            <div className="grid gap-4 py-4">
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="grupo" className="text-right">Grupo</Label>
+                                <Input id="grupo" value={novoColaborador.grupo} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="colaborador" className="text-right">Colaborador</Label>
+                                <Input id="colaborador" value={novoColaborador.colaborador} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="otimizacao" className="text-right">Otimização</Label>
+                                <Input id="otimizacao" type="number" value={novoColaborador.otimizacao} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="tempo" className="text-right">Tempo de Casa</Label>
+                                <Input id="tempo" type="number" value={novoColaborador.tempo} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="distorcoes" className="text-right">Distorções</Label>
+                                <Input id="distorcoes" type="number" value={novoColaborador.distorcoes} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="desempenho" className="text-right">Desempenho</Label>
+                                <Input id="desempenho" type="number" value={novoColaborador.desempenho} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                              <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="participacao" className="text-right">Participação</Label>
+                                <Input id="participacao" type="number" value={novoColaborador.participacao} onChange={handleInputChange} className="col-span-3" />
+                              </div>
+                            </div>
+                            <DialogFooter>
+                              <DialogClose asChild>
+                                <Button type="button" variant="secondary">Cancelar</Button>
+                              </DialogClose>
+                              <Button onClick={handleAddColaborador}>Adicionar</Button>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Seção para Dados Reais</CardTitle>
-                <CardDescription>
-                  Esta seção será utilizada para inserir os dados reais dos
-                  colaboradores quando disponíveis
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <h4 className="font-semibold mb-2">
-                  Instruções para Preenchimento:
-                </h4>
-                <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                  <li>
-                    Substitua os dados de exemplo pelos dados reais dos
-                    colaboradores
-                  </li>
-                  <li>Mantenha a mesma estrutura de colunas</li>
-                  <li>
-                    O critério "Tempo de Casa" será usado automaticamente para desempate
-                  </li>
-                  <li>
-                    Defina o limite orçamentário (número de colaboradores que
-                    podem ser contemplados)
-                  </li>
-                  <li>
-                    Execute novamente o script de cálculo para gerar o ranking
-                    atualizado
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-      </Tabs>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button variant="destructive" className="w-full sm:w-auto justify-center">
+                              <Trash2 className="mr-2 h-4 w-4" />
+                              Limpar Tabela
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Essa ação não pode ser desfeita. Isso irá remover permanentemente todos os dados da tabela.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                              <AlertDialogAction onClick={handleClearData}>Confirmar</AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="w-[80px]">Ranking</TableHead>
+                          <TableHead>Grupo</TableHead>
+                          <TableHead>Colaborador</TableHead>
+                          <TableHead>Nota Ponderada</TableHead>
+                          <TableHead>Tempo de Casa (anos)</TableHead>
+                          <TableHead>Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {rankingData.map((item) => (
+                          <TableRow
+                            key={item.ranking}
+                            className={item.contemplado ? "row-contemplado" : "row-nao-contemplado"}
+                          >
+                            <TableCell className="font-bold">#{item.ranking}</TableCell>
+                            <TableCell>{item.grupo}</TableCell>
+                            <TableCell>{item.colaborador}</TableCell>
+                            <TableCell className="font-bold">{item.notaPonderada}</TableCell>
+                            <TableCell>{item.tempo}</TableCell>
+                            <TableCell>
+                              {item.contemplado ? (
+                                <Badge className="bg-green-600 hover:bg-green-700 text-white">
+                                  Contemplado
+                                </Badge>
+                              ) : (
+                                <Badge variant="destructive">
+                                  Não Contemplado
+                                </Badge>
+                              )}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Seção para Dados Reais</CardTitle>
+                  <CardDescription>
+                    Esta seção será utilizada para inserir os dados reais dos
+                    colaboradores quando disponíveis
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <h4 className="font-semibold mb-2">
+                    Instruções para Preenchimento:
+                  </h4>
+                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                    <li>
+                      Substitua os dados de exemplo pelos dados reais dos
+                      colaboradores
+                    </li>
+                    <li>Mantenha a mesma estrutura de colunas</li>
+                    <li>
+                      O critério "Tempo de Casa" será usado automaticamente para desempate
+                    </li>
+                    <li>
+                      Defina o limite orçamentário (número de colaboradores que
+                      podem ser contemplados)
+                    </li>
+                    <li>
+                      Execute novamente o script de cálculo para gerar o ranking
+                      atualizado
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 }
