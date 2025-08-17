@@ -109,9 +109,10 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  A progressão salarial por mérito será concedida a cada{" "}
-                  <strong>12 meses</strong>, com planejamento orçamentário
-                  prévio para garantir sua execução.
+                  A progressão salarial fundamenta-se na gestão estratégica dos
+                  recursos, assegurando a equidade entre os colaboradores e a
+                  otimização do orçamento disponível, em conformidade com as
+                  melhores práticas de governança.
                 </p>
               </CardContent>
             </Card>
