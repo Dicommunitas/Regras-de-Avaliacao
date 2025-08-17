@@ -153,7 +153,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Distorções (35%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.
+                      Busca corrigir desequilíbrios salariais e melhorar a equidade entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada em comparação com pares (profissionais com até 3 anos de diferença de casa que atuem nas mesmas áreas).
                     </p>
                   </div>
                   <div>
