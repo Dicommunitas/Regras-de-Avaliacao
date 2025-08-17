@@ -235,9 +235,8 @@ export default function Home() {
         </header>
 
         <Tabs defaultValue="ranking" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 h-auto">
+          <TabsList className="grid w-full grid-cols-2 h-auto">
             <TabsTrigger value="regras">Regras</TabsTrigger>
-            <TabsTrigger value="criterios">Critérios</TabsTrigger>
             <TabsTrigger value="ranking">Ranking</TabsTrigger>
           </TabsList>
           <TabsContent value="regras" className="mt-6">
@@ -320,24 +319,6 @@ Incentiva o desenvolvimento contínuo através da participação em cursos, cert
                   </div>
                 </CardContent>
               </Card>
-            </div>
-          </TabsContent>
-          <TabsContent value="criterios" className="mt-6">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {criterios.map((item, index) => (
-                <Card key={index}>
-                  <CardHeader className="flex flex-row items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      {item.icon}
-                      <CardTitle className="text-base">{item.title}</CardTitle>
-                    </div>
-                    <Badge variant="outline">{item.weight}</Badge>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{item.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
             </div>
           </TabsContent>
           <TabsContent value="ranking" className="mt-6">
