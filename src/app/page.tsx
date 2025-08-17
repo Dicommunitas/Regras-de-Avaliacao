@@ -159,7 +159,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Desempenho (20%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      Reflete a performance individual com base nas avaliações formais de desempenho. Uma nota mínima pode ser exigida como pré-requisito para elegibilidade.
+                      A performance é baseada na avaliação do GDR, com uma nota mínima de 75% para elegibilidade. As notas dos supervisores serão normalizadas, de modo que o primeiro colocado de cada grupo receba a mesma pontuação, cabendo ao supervisor a decisão sobre a ordem de classificação (primeiro, segundo, etc.).
                     </p>
                   </div>
                   <div>
@@ -192,13 +192,13 @@ export default function Home() {
                 icon: <LineChart />,
                 title: "Distorções entre pares",
                 weight: "35%",
-                desc: "Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.",
+                desc: "Busca corrigir desequilíbrios salariais e melhorar a equidade entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.",
               },
               {
                 icon: <Award />,
                 title: "Desempenho técnico e comportamental",
                 weight: "20%",
-                desc: "Reflete a performance individual com base nas avaliações formais de desempenho. Uma nota mínima pode ser exigida como pré-requisito para elegibilidade.",
+                desc: "A performance é baseada na avaliação do GDR, exigindo nota mínima de 75%. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
               },
               {
                 icon: <BookOpen />,
