@@ -253,15 +253,15 @@ export default function Home() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="flex-1">
+                <div className="flex flex-col gap-4">
+                  <div>
                     <CardTitle>Ranking Geral</CardTitle>
                     <CardDescription>
                       Ranking final baseado nas notas ponderadas, com indicação de
                       quem será contemplado.
                     </CardDescription>
                   </div>
-                  <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
                     <div className="grid w-full max-w-sm items-center gap-1.5">
                       <Label htmlFor="limite">Limite Orçamentário</Label>
                       <Input 
