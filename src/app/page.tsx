@@ -115,7 +115,7 @@ export default function Home() {
                 <p>
                   Estabelecer critérios claros, objetivos e equitativos para a
                   concessão de nível salarial, respeitando as limitações
-                  orçamentárias e evitando discrepâncias entre colaboradores de
+                  orçamentárias e buscando evitar discrepâncias entre colaboradores de
                   mesma área e conhecimento técnico.
                 </p>
               </CardContent>
@@ -275,10 +275,10 @@ export default function Home() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Ranking Geral e Exclusões</CardTitle>
+                <CardTitle>Ranking Geral</CardTitle>
                 <CardDescription>
                   Ranking final baseado nas notas ponderadas, com indicação de
-                  quem será contemplado e os motivos de exclusão
+                  quem será contemplado.
                 </CardDescription>
               </CardHeader>
               <CardContent>
