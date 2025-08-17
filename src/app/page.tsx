@@ -215,7 +215,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-semibold">Otimização (25%)</h4>
                       <p className="text-muted-foreground text-sm">
-                        A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.
+                        A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.
                       </p>
                     </div>
                     <div>
@@ -254,7 +254,7 @@ export default function Home() {
                   icon: <Target />,
                   title: "Otimização",
                   weight: "25%",
-                  desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última promoção, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-promovidos.",
+                  desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
                 },
                 {
                   icon: <LineChart />,
@@ -534,5 +534,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
