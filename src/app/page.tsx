@@ -242,27 +242,29 @@ export default function Home() {
         <TabsContent value="ranking" className="mt-6">
           <div className="space-y-6">
             <Card>
-              <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex-1">
-                  <CardTitle>Ranking Geral</CardTitle>
-                  <CardDescription>
-                    Ranking final baseado nas notas ponderadas, com indicação de
-                    quem será contemplado.
-                  </CardDescription>
-                </div>
-                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
-                  <Button variant="outline" className="w-full sm:w-auto justify-center">
-                    <Upload className="mr-2 h-4 w-4" />
-                    Importar Dados
-                  </Button>
-                  <Button className="w-full sm:w-auto justify-center">
-                    <Download className="mr-2 h-4 w-4" />
-                    Exportar Ranking
-                  </Button>
-                  <Button variant="destructive" onClick={handleClearData} className="w-full sm:w-auto justify-center">
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Limpar Tabela
-                  </Button>
+              <CardHeader>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex-1">
+                    <CardTitle>Ranking Geral</CardTitle>
+                    <CardDescription>
+                      Ranking final baseado nas notas ponderadas, com indicação de
+                      quem será contemplado.
+                    </CardDescription>
+                  </div>
+                  <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                    <Button variant="outline" className="w-full sm:w-auto justify-center">
+                      <Upload className="mr-2 h-4 w-4" />
+                      Importar Dados
+                    </Button>
+                    <Button className="w-full sm:w-auto justify-center">
+                      <Download className="mr-2 h-4 w-4" />
+                      Exportar Ranking
+                    </Button>
+                    <Button variant="destructive" onClick={handleClearData} className="w-full sm:w-auto justify-center">
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Limpar Tabela
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>
@@ -348,3 +350,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
