@@ -31,6 +31,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const exemploData = [
     { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67 },
@@ -260,10 +271,26 @@ export default function Home() {
                       <Download className="mr-2 h-4 w-4" />
                       Exportar Ranking
                     </Button>
-                    <Button variant="destructive" onClick={handleClearData} className="w-full sm:w-auto justify-center">
-                      <Trash2 className="mr-2 h-4 w-4" />
-                      Limpar Tabela
-                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" className="w-full sm:w-auto justify-center">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Limpar Tabela
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Essa ação não pode ser desfeita. Isso irá remover permanentemente todos os dados da tabela.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                          <AlertDialogAction onClick={handleClearData}>Confirmar</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 </div>
               </CardHeader>
