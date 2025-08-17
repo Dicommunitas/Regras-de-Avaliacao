@@ -15,8 +15,8 @@ export default function Home() {
       <main className="flex-1 p-4 md:p-8 lg:p-10">
         <Tabs defaultValue="evaluation" className="w-full max-w-4xl mx-auto">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="evaluation">Evaluation Results</TabsTrigger>
-            <TabsTrigger value="upload">Upload Data</TabsTrigger>
+            <TabsTrigger value="evaluation">Resultados da Avaliação</TabsTrigger>
+            <TabsTrigger value="upload">Enviar Dados</TabsTrigger>
           </TabsList>
           <TabsContent value="evaluation" className="mt-6">
             <EvaluationResults />

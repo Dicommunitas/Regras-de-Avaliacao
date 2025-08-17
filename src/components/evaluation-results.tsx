@@ -23,26 +23,26 @@ const candidate = {
   initials: "AJ",
   readiness: {
     score: 85,
-    status: "Ready for Promotion",
+    status: "Pronto para Promoção",
   },
   evidences: [
     {
       id: "ev1",
-      title: "Led 'Project Innovate' Redesign",
-      summary: "Successfully led the end-to-end redesign of our flagship product, resulting in a 20% increase in user engagement.",
-      details: "Managed a team of 3 designers, conducted extensive user research, and collaborated with engineering to deliver a modern, intuitive UI. The project was completed on time and under budget.",
+      title: "Liderou o Redesenho do 'Projeto Inovar'",
+      summary: "Liderou com sucesso o redesenho de ponta a ponta do nosso principal produto, resultando em um aumento de 20% no engajamento do usuário.",
+      details: "Gerenciou uma equipe de 3 designers, conduziu extensa pesquisa de usuários e colaborou com a engenharia para entregar uma UI moderna e intuitiva. O projeto foi concluído no prazo e dentro do orçamento.",
     },
     {
       id: "ev2",
-      title: "Mentorship and Team Growth",
-      summary: "Mentored two junior designers, helping them grow into mid-level roles within a year.",
-      details: "Provided regular 1:1 coaching, created personalized development plans, and led knowledge-sharing sessions that upskilled the entire design team. Both mentees are now leading their own small projects.",
+      title: "Mentoria e Crescimento da Equipe",
+      summary: "Orientou dois designers juniores, ajudando-os a crescer para cargos de nível médio em um ano.",
+      details: "Forneceu coaching individual regular, criou planos de desenvolvimento personalizados e liderou sessões de compartilhamento de conhecimento que capacitaram toda a equipe de design. Ambos os mentorados agora estão liderando seus próprios pequenos projetos.",
     },
     {
       id: "ev3",
-      title: "Streamlined Design-to-Dev Handoff",
-      summary: "Initiated and implemented a new design system and handoff process, reducing development rework by 30%.",
-      details: "Using Figma's component libraries and a clear documentation strategy, we created a single source of truth for design assets. This improved consistency and efficiency across 4 product teams.",
+      title: "Otimização da Entrega do Design para o Desenvolvimento",
+      summary: "Iniciou e implementou um novo sistema de design e processo de entrega, reduzindo o retrabalho de desenvolvimento em 30%.",
+      details: "Usando as bibliotecas de componentes do Figma e uma estratégia de documentação clara, criamos uma única fonte de verdade para os ativos de design. Isso melhorou a consistência e a eficiência em 4 equipes de produtos.",
     },
   ],
 };
@@ -62,16 +62,16 @@ export function EvaluationResults() {
       </CardHeader>
       <CardContent className="p-6 space-y-6">
         <div>
-          <h3 className="mb-2 text-lg font-semibold">Promotion Readiness</h3>
+          <h3 className="mb-2 text-lg font-semibold">Prontidão para Promoção</h3>
           <div className="flex items-center gap-4">
-            <Progress value={candidate.readiness.score} className="flex-1" aria-label={`Readiness score of ${candidate.readiness.score}%`} />
+            <Progress value={candidate.readiness.score} className="flex-1" aria-label={`Pontuação de prontidão de ${candidate.readiness.score}%`} />
             <span className="text-lg font-medium font-mono">{candidate.readiness.score}%</span>
           </div>
           <Badge variant="secondary" className="mt-3">{candidate.readiness.status}</Badge>
         </div>
         <Separator />
         <div>
-          <h3 className="mb-2 text-lg font-semibold">Key Evidence</h3>
+          <h3 className="mb-2 text-lg font-semibold">Evidências Principais</h3>
           <Accordion type="single" collapsible className="w-full">
             {candidate.evidences.map((evidence) => (
               <AccordionItem value={evidence.id} key={evidence.id}>

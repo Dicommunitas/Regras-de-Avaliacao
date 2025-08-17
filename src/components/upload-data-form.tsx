@@ -27,9 +27,9 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
-  candidateName: z.string().min(2, "Name must be at least 2 characters."),
-  currentRole: z.string().min(2, "Role must be at least 2 characters."),
-  achievements: z.string().min(10, "Please provide some achievements or evidence."),
+  candidateName: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
+  currentRole: z.string().min(2, "O cargo deve ter pelo menos 2 caracteres."),
+  achievements: z.string().min(10, "Forneça algumas conquistas ou evidências."),
 });
 
 export function UploadDataForm() {
@@ -47,8 +47,8 @@ export function UploadDataForm() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Evaluation Submitted",
-      description: "Candidate data for " + values.candidateName + " has been submitted.",
+      title: "Avaliação Enviada",
+      description: "Os dados do candidato " + values.candidateName + " foram enviados.",
     });
     form.reset();
   }
@@ -56,9 +56,9 @@ export function UploadDataForm() {
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Upload Employee Data</CardTitle>
+        <CardTitle>Enviar Dados do Funcionário</CardTitle>
         <CardDescription>
-          Provide candidate details and achievements for evaluation.
+          Forneça detalhes e conquistas do candidato para avaliação.
         </CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -69,9 +69,9 @@ export function UploadDataForm() {
               name="candidateName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Candidate Name</FormLabel>
+                  <FormLabel>Nome do Candidato</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g. Jane Doe" {...field} />
+                    <Input placeholder="ex: João da Silva" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -82,9 +82,9 @@ export function UploadDataForm() {
               name="currentRole"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Current Role</FormLabel>
+                  <FormLabel>Cargo Atual</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g. Senior Software Engineer" {...field} />
+                    <Input placeholder="ex: Engenheiro de Software Sênior" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -95,16 +95,16 @@ export function UploadDataForm() {
               name="achievements"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Achievements & Evidence</FormLabel>
+                  <FormLabel>Conquistas e Evidências</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Describe key achievements, projects, and contributions..."
+                      placeholder="Descreva as principais conquistas, projetos e contribuições..."
                       className="resize-y min-h-[120px]"
                       {...field}
                     />
                   </FormControl>
                   <FormDescription>
-                    Provide specific examples of accomplishments and impact.
+                    Forneça exemplos específicos de realizações e impacto.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -112,7 +112,7 @@ export function UploadDataForm() {
             />
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full sm:w-auto">Submit for Evaluation</Button>
+            <Button type="submit" className="w-full sm:w-auto">Enviar para Avaliação</Button>
           </CardFooter>
         </form>
       </Form>
