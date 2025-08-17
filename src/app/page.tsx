@@ -56,7 +56,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const exemploData = [
     { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS', proficiencia: 100 },
@@ -126,7 +125,7 @@ export default function Home() {
   const [colaboradores, setColaboradores] = useState(exemploData);
   const [limiteOrcamentario, setLimiteOrcamentario] = useState(10);
   const [novoColaborador, setNovoColaborador] = useState(initialNovoColaboradorState);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   const rankingData = calcularRanking(colaboradores, limiteOrcamentario);
 
@@ -153,7 +152,73 @@ export default function Home() {
   const handleAddColaborador = () => {
     setColaboradores(prevColaboradores => [...prevColaboradores, novoColaborador]);
     setNovoColaborador(initialNovoColaboradorState);
-    setIsDialogOpen(false);
+    setIsFormOpen(false);
+  };
+  
+  const criterios = [
+    {
+      icon: <Target />,
+      title: "Otimização",
+      weight: "25%",
+      desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
+    },
+    {
+      icon: <LineChart />,
+      title: "Distorções entre pares",
+      weight: "30%",
+      desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
+    },
+    {
+      icon: <Award />,
+      title: "Desempenho técnico e comportamental",
+      weight: "20%",
+      desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
+    },
+    {
+      icon: <BookOpen />,
+      title: "Participação em capacitações/projetos",
+      weight: "15%",
+      desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+    },
+    {
+      icon: <BrainCircuit />,
+      title: "Proficiência e Autonomia",
+      weight: "10%",
+      desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência."
+    },
+    {
+      icon: <Users />,
+      title: "Tempo de casa",
+      weight: "Desempate",
+      desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
+    },
+  ];
+
+  const InfoPopup = ({ criterioIndex }) => {
+    const criterio = criterios[criterioIndex];
+    return (
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full hover:bg-muted">
+            <Info className="h-4 w-4 text-muted-foreground" />
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-md">
+          <Card className="border-0 shadow-none">
+            <CardHeader className="flex flex-row items-center justify-between p-4">
+              <div className="flex items-center gap-3">
+                {criterio.icon}
+                <CardTitle className="text-base">{criterio.title}</CardTitle>
+              </div>
+              <Badge variant="outline">{criterio.weight}</Badge>
+            </CardHeader>
+            <CardContent className="p-4 pt-0">
+              <p className="text-muted-foreground">{criterio.desc}</p>
+            </CardContent>
+          </Card>
+        </DialogContent>
+      </Dialog>
+    );
   };
 
   return (
@@ -260,44 +325,7 @@ export default function Home() {
           </TabsContent>
           <TabsContent value="criterios" className="mt-6">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                {
-                  icon: <Target />,
-                  title: "Otimização",
-                  weight: "25%",
-                  desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
-                },
-                {
-                  icon: <LineChart />,
-                  title: "Distorções entre pares",
-                  weight: "30%",
-                  desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
-                },
-                {
-                  icon: <Award />,
-                  title: "Desempenho técnico e comportamental",
-                  weight: "20%",
-                  desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
-                },
-                {
-                  icon: <BookOpen />,
-                  title: "Participação em capacitações/projetos",
-                  weight: "15%",
-                  desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
-                },
-                {
-                  icon: <BrainCircuit />,
-                  title: "Proficiência e Autonomia",
-                  weight: "10%",
-                  desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência."
-                },
-                {
-                  icon: <Users />,
-                  title: "Tempo de casa",
-                  weight: "Desempate",
-                  desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
-                },
-              ].map((item, index) => (
+              {criterios.map((item, index) => (
                 <Card key={index}>
                   <CardHeader className="flex flex-row items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -337,7 +365,7 @@ export default function Home() {
                         />
                       </div>
                       <div className="flex flex-col sm:flex-row gap-2">
-                        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
                           <DialogTrigger asChild>
                             <Button className="w-full sm:w-auto justify-center">
                               <Plus className="mr-2 h-4 w-4" />
@@ -348,7 +376,6 @@ export default function Home() {
                             <DialogHeader>
                               <DialogTitle>Incluir Novo Colaborador</DialogTitle>
                             </DialogHeader>
-                            <TooltipProvider>
                               <div className="grid gap-6 py-4">
                                 <div className="grid grid-cols-4 items-center gap-4">
                                   <Label htmlFor="grupo" className="text-right">Grupo</Label>
@@ -366,14 +393,7 @@ export default function Home() {
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
                                     <Label>Otimização</Label>
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Info className="h-4 w-4 text-muted-foreground" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>Tempo desde a última contemplação por nível.</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <InfoPopup criterioIndex={0} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(novoColaborador.otimizacao)} className="gap-2">
                                     <div className="flex items-center space-x-2">
@@ -394,14 +414,7 @@ export default function Home() {
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
                                     <Label>Distorções</Label>
-                                     <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Info className="h-4 w-4 text-muted-foreground" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>Defasagem salarial em relação aos pares.</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <InfoPopup criterioIndex={1} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(novoColaborador.distorcoes)} className="gap-2">
                                     <div className="flex items-center space-x-2">
@@ -422,14 +435,7 @@ export default function Home() {
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
                                     <Label>Desempenho</Label>
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Info className="h-4 w-4 text-muted-foreground" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>Avaliação de desempenho (GDR).</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <InfoPopup criterioIndex={2} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(novoColaborador.desempenho)} className="gap-2">
                                     <div className="flex items-center space-x-2">
@@ -446,14 +452,7 @@ export default function Home() {
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
                                     <Label>Participação</Label>
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Info className="h-4 w-4 text-muted-foreground" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>Participação em cursos, certificações ou projetos.</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <InfoPopup criterioIndex={3} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(novoColaborador.participacao)} className="gap-2">
                                     <div className="flex items-center space-x-2">
@@ -480,14 +479,7 @@ export default function Home() {
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
                                     <Label>Proficiência e Autonomia</Label>
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <Info className="h-4 w-4 text-muted-foreground" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                        <p>Atua com domínio técnico e independência.</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <InfoPopup criterioIndex={4} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(novoColaborador.proficiencia)} className="gap-2">
                                     <div className="flex items-center space-x-2">
@@ -505,7 +497,6 @@ export default function Home() {
                                   </RadioGroup>
                                 </div>
                               </div>
-                            </TooltipProvider>
                             <DialogFooter>
                               <DialogClose asChild>
                                 <Button type="button" variant="secondary">Cancelar</Button>
