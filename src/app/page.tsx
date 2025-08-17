@@ -27,26 +27,26 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 83.5 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 82.8 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 85.4 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 84.8 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 87.4 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95, notaPonderada: 88.1 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 87.4 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 83.5 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 82.8 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 85.4 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 84.8 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 }
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 81.5 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 85.3 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 83.7 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 83.7 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 89.8 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95, notaPonderada: 88.8 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 89.8 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 81.5 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 85.3 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 83.7 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 83.7 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 88.6 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 90.2 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 }
 ];
 
 function calcularRanking(dados, limiteOrcamentario = 2) {
@@ -125,9 +125,9 @@ export default function Home() {
               <CardContent>
                 <div className="p-4 bg-muted rounded-lg">
                   <code className="text-sm text-muted-foreground break-words">
-                    Nota Ponderada = (Otimização × 0.30) + (Tempo de Casa ×
-                    0.20) + (Distorções × 0.20) + (Desempenho × 0.15) +
-                    (Participação × 0.15)
+                    Nota Ponderada = (Otimização × 0.20) + (Tempo de Casa ×
+                    0.10) + (Distorções × 0.30) + (Desempenho × 0.20) +
+                    (Participação × 0.20)
                   </code>
                 </div>
               </CardContent>
@@ -140,31 +140,31 @@ export default function Home() {
               {
                 icon: <Target />,
                 title: "Otimização dos 18 meses",
-                weight: "30%",
+                weight: "20%",
                 desc: "Prioridade para quem está há mais tempo sem progressão",
               },
               {
                 icon: <Users />,
                 title: "Tempo de casa",
-                weight: "20%",
+                weight: "10%",
                 desc: "Colaboradores com maior tempo na instituição",
               },
               {
                 icon: <LineChart />,
                 title: "Distorções entre pares",
-                weight: "20%",
+                weight: "30%",
                 desc: "Correção de desigualdades entre colegas da mesma área",
               },
               {
                 icon: <Award />,
                 title: "Desempenho técnico e comportamental",
-                weight: "15%",
+                weight: "20%",
                 desc: "Conforme avaliação formal (nota mínima de 75% sugerida)",
               },
               {
                 icon: <BookOpen />,
                 title: "Participação em capacitações/projetos",
-                weight: "15%",
+                weight: "20%",
                 desc: "Cursos, treinamentos ou projetos relevantes",
               },
             ].map((item, index) => (
@@ -199,11 +199,11 @@ export default function Home() {
                     <TableRow>
                       <TableHead>Grupo</TableHead>
                       <TableHead>Colaborador</TableHead>
-                      <TableHead>Otimização (30%)</TableHead>
-                      <TableHead>Tempo Casa (20%)</TableHead>
-                      <TableHead>Distorções (20%)</TableHead>
-                      <TableHead>Desempenho (15%)</TableHead>
-                      <TableHead>Participação (15%)</TableHead>
+                      <TableHead>Otimização (20%)</TableHead>
+                      <TableHead>Tempo Casa (10%)</TableHead>
+                      <TableHead>Distorções (30%)</TableHead>
+                      <TableHead>Desempenho (20%)</TableHead>
+                      <TableHead>Participação (20%)</TableHead>
                       <TableHead className="font-bold">Nota Ponderada</TableHead>
                     </TableRow>
                   </TableHeader>
