@@ -49,18 +49,28 @@ const exemploData = [
     { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.0 }
 ];
 
-function calcularRanking(dados, limiteOrcamentario = 2) {
-  return dados
-    .sort((a, b) => b.notaPonderada - a.notaPonderada)
-    .map((item, index) => ({
-      ...item,
-      ranking: index + 1,
-      contemplado: index < limiteOrcamentario,
-      motivoExclusao:
-        index >= limiteOrcamentario
-          ? "Não contemplado devido ao limite orçamentário"
-          : "",
-    }));
+function calcularRanking(dados, limiteOrcamentario = 10) {
+    const dadosComNotasCalculadas = dados.map(item => {
+        const notaPonderada =
+            item.otimizacao * 0.20 +
+            item.tempo * 0.10 +
+            item.distorcoes * 0.30 +
+            item.desempenho * 0.20 +
+            item.participacao * 0.20;
+        return { ...item, notaPonderada: parseFloat(notaPonderada.toFixed(1)) };
+    });
+
+    return dadosComNotasCalculadas
+        .sort((a, b) => b.notaPonderada - a.notaPonderada)
+        .map((item, index) => ({
+            ...item,
+            ranking: index + 1,
+            contemplado: index < limiteOrcamentario,
+            motivoExclusao:
+                index >= limiteOrcamentario
+                    ? "Não contemplado devido ao limite orçamentário"
+                    : "",
+        }));
 }
 
 const rankingData = calcularRanking(exemploData, 10);
@@ -141,31 +151,31 @@ export default function Home() {
                 icon: <Target />,
                 title: "Otimização dos 18 meses",
                 weight: "20%",
-                desc: "Prioridade para quem está há mais tempo sem progressão",
+                desc: "Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.",
               },
               {
                 icon: <Users />,
                 title: "Tempo de casa",
                 weight: "10%",
-                desc: "Colaboradores com maior tempo na instituição",
+                desc: "Valoriza a experiência e o comprometimento do colaborador com a instituição. A pontuação é atribuída com base nos anos de serviço contínuo na empresa.",
               },
               {
                 icon: <LineChart />,
                 title: "Distorções entre pares",
                 weight: "30%",
-                desc: "Correção de desigualdades entre colegas da mesma área",
+                desc: "Busca corrigir desequilíbrios salariais injustificados entre profissionais da mesma área e com responsabilidades equivalentes. A nota é maior quanto maior a defasagem salarial identificada.",
               },
               {
                 icon: <Award />,
                 title: "Desempenho técnico e comportamental",
                 weight: "20%",
-                desc: "Conforme avaliação formal (nota mínima de 75% sugerida)",
+                desc: "Reflete a performance individual com base nas avaliações formais de desempenho. Uma nota mínima pode ser exigida como pré-requisito para elegibilidade.",
               },
               {
                 icon: <BookOpen />,
                 title: "Participação em capacitações/projetos",
                 weight: "20%",
-                desc: "Cursos, treinamentos ou projetos relevantes",
+                desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
               },
             ].map((item, index) => (
               <Card key={index}>
