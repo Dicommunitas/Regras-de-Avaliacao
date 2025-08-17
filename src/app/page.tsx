@@ -149,7 +149,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Otimização (25%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.
+                      A pontuação é atribuída com base no tempo desde a última progressão, com pesos diferentes: 12 meses (peso 1), 6 meses (peso 0,5) e 0 ou 18 meses (peso 0).
                     </p>
                   </div>
                   <div>
@@ -186,9 +186,9 @@ export default function Home() {
             {[
               {
                 icon: <Target />,
-                title: "Otimização dos 18 meses",
+                title: "Otimização",
                 weight: "25%",
-                desc: "Prioridade para quem está há mais tempo sem progressão. A nota é calculada proporcionalmente ao tempo decorrido desde a última progressão, com o máximo para quem atingiu 18 meses ou mais.",
+                desc: "A pontuação é atribuída com base no tempo desde a última progressão, com pesos diferentes: 12 meses (peso 1), 6 meses (peso 0,5) e 0 ou 18 meses (peso 0).",
               },
               {
                 icon: <LineChart />,
