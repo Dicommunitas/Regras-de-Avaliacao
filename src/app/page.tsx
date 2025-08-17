@@ -11,6 +11,7 @@ import {
   Trash2,
   Users,
   Plus,
+  BrainCircuit
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,26 +57,26 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS' },
-    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 50, tempo: 3, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 100, tempo: 8, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Interno X' },
-    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 100, tempo: 10, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Liderança' },
-    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 50, tempo: 6, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação PMP' },
-    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 100, tempo: 4, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 0, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Y' },
-    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 50, tempo: 9, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 100, tempo: 12, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Gestão Ágil' },
-    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 50, tempo: 5, distorcoes: 100, desempenho: 0, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 100, tempo: 3, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação ITIL' },
-    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 0, tempo: 11, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Z' },
-    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 100, tempo: 1, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 50, tempo: 6, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação Scrum' },
-    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 100, tempo: 8, distorcoes: 50, desempenho: 0, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 100, tempo: 4, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Oratória' },
-    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 50, tempo: 9, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '' },
-    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto W' },
-    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 100, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '' }
+    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS', proficiencia: 100 },
+    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 50, tempo: 3, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 100, tempo: 8, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Interno X', proficiencia: 100 },
+    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 100, tempo: 10, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Liderança', proficiencia: 100 },
+    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 50, tempo: 6, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação PMP', proficiencia: 50 },
+    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 100, tempo: 4, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 0, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Y', proficiencia: 100 },
+    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 50, tempo: 9, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 100, tempo: 12, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Gestão Ágil', proficiencia: 100 },
+    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 50, tempo: 5, distorcoes: 100, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 100, tempo: 3, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação ITIL', proficiencia: 100 },
+    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 0, tempo: 11, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Z', proficiencia: 50 },
+    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 100, tempo: 1, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 100 },
+    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 50, tempo: 6, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação Scrum', proficiencia: 0 },
+    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 100, tempo: 8, distorcoes: 50, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 100, tempo: 4, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Oratória', proficiencia: 100 },
+    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 50, tempo: 9, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto W', proficiencia: 100 },
+    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 100, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 }
 ];
 
 const initialNovoColaboradorState = {
@@ -86,7 +87,8 @@ const initialNovoColaboradorState = {
   distorcoes: 0,
   desempenho: 0,
   participacao: 0,
-  participacaoDescricao: ''
+  participacaoDescricao: '',
+  proficiencia: 0,
 };
 
 function calcularRanking(dados, limiteOrcamentario) {
@@ -96,9 +98,10 @@ function calcularRanking(dados, limiteOrcamentario) {
     const dadosComNotasCalculadas = dados.map(item => {
         const notaPonderada =
             item.otimizacao * 0.25 +
-            item.distorcoes * 0.35 +
+            item.distorcoes * 0.30 +
             item.desempenho * 0.20 +
-            item.participacao * 0.20;
+            item.participacao * 0.15 +
+            item.proficiencia * 0.10;
         return { ...item, notaPonderada: parseFloat(notaPonderada.toFixed(1)) };
     });
 
@@ -208,7 +211,7 @@ export default function Home() {
                 <CardContent>
                   <div className="p-4 bg-muted rounded-lg mb-4">
                     <code className="text-sm text-muted-foreground break-words">
-                      Nota Ponderada = (Otimização × 0.25) + (Distorções × 0.35) + (Desempenho × 0.20) + (Participação × 0.20)
+                      Nota Ponderada = (Otimização × 0.25) + (Distorções × 0.30) + (Desempenho × 0.20) + (Participação × 0.15) + (Proficiência × 0.10)
                     </code>
                   </div>
                   <div className="space-y-4">
@@ -219,7 +222,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div>
-                      <h4 className="font-semibold">Distorções (35%)</h4>
+                      <h4 className="font-semibold">Distorções (30%)</h4>
                       <p className="text-muted-foreground text-sm">
                         Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.
                       </p>
@@ -231,9 +234,15 @@ export default function Home() {
                       </p>
                     </div>
                     <div>
-                      <h4 className="font-semibold">Participação (20%)</h4>
+                      <h4 className="font-semibold">Participação (15%)</h4>
                       <p className="text-muted-foreground text-sm">
-                        Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (20%) ou não, dependendo do valor agregado por suas iniciativas.
+                        Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (15%) ou não, dependendo do valor agregado por suas iniciativas.
+                      </p>
+                    </div>
+                     <div>
+                      <h4 className="font-semibold">Proficiência e Autonomia (10%)</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência na execução de suas tarefas.
                       </p>
                     </div>
                     <div>
@@ -259,7 +268,7 @@ export default function Home() {
                 {
                   icon: <LineChart />,
                   title: "Distorções entre pares",
-                  weight: "35%",
+                  weight: "30%",
                   desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
                 },
                 {
@@ -271,8 +280,14 @@ export default function Home() {
                 {
                   icon: <BookOpen />,
                   title: "Participação em capacitações/projetos",
-                  weight: "20%",
+                  weight: "15%",
                   desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+                },
+                {
+                  icon: <BrainCircuit />,
+                  title: "Proficiência e Autonomia",
+                  weight: "10%",
+                  desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência."
                 },
                 {
                   icon: <Users />,
@@ -418,6 +433,24 @@ export default function Home() {
                                   </div>
                                 )}
                               </div>
+
+                              <div className="space-y-2">
+                                <Label>Proficiência e Autonomia</Label>
+                                <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(novoColaborador.proficiencia)} className="gap-2">
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="100" id="proficiencia-100" />
+                                    <Label htmlFor="proficiencia-100">Sim (Nota 100)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="50" id="proficiencia-50" />
+                                    <Label htmlFor="proficiencia-50">Parcialmente (Nota 50)</Label>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="0" id="proficiencia-0" />
+                                    <Label htmlFor="proficiencia-0">Não (Nota 0)</Label>
+                                  </div>
+                                </RadioGroup>
+                              </div>
                             </div>
                             <DialogFooter>
                               <DialogClose asChild>
@@ -534,7 +567,5 @@ export default function Home() {
     </div>
   );
 }
-
-    
 
     
