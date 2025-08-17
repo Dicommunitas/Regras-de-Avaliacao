@@ -178,7 +178,7 @@ export default function Home() {
       icon: <BookOpen />,
       title: "Participação em capacitações/projetos",
       weight: "15%",
-      desc: "Incentiva o desenvolvimento contínuo. A pontuação é baseada na conclusão de cursos, obtenção de certificações ou participação em projetos estratégicos que agreguem valor à empresa.",
+      desc: "Incentiva o desenvolvimento contínuo. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos, dependendo do valor agregado por suas iniciativas.",
     },
     {
       icon: <BrainCircuit />,
@@ -413,7 +413,7 @@ export default function Home() {
                                 
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <Label>Distorções</Label>
+                                    <Label>Distorções (defasagem salarial)</Label>
                                     <InfoPopup criterioIndex={1} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(novoColaborador.distorcoes)} className="gap-2">
@@ -434,7 +434,7 @@ export default function Home() {
                                 
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <Label>Desempenho</Label>
+                                    <Label>Desempenho (avaliação GDR)</Label>
                                     <InfoPopup criterioIndex={2} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(novoColaborador.desempenho)} className="gap-2">
@@ -451,7 +451,7 @@ export default function Home() {
 
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <Label>Participação</Label>
+                                    <Label>Participação (cursos, certificações, projetos)</Label>
                                     <InfoPopup criterioIndex={3} />
                                   </div>
                                   <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(novoColaborador.participacao)} className="gap-2">
