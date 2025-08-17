@@ -111,8 +111,7 @@ export default function Home() {
                 <p>
                   A progressão salarial fundamenta-se na gestão estratégica dos
                   recursos, assegurando a equidade entre os colaboradores e a
-                  otimização do orçamento disponível, em conformidade com as
-                  melhores práticas de governança.
+                  otimização do orçamento disponível.
                 </p>
               </CardContent>
             </Card>
