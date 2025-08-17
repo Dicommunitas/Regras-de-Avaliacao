@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import {
   Award,
   BookOpen,
@@ -8,6 +9,7 @@ import {
   Download,
   LineChart,
   Target,
+  Trash2,
   Upload,
   Users,
 } from "lucide-react";
@@ -54,6 +56,9 @@ const exemploData = [
 ];
 
 function calcularRanking(dados, limiteOrcamentario = 10) {
+    if (!dados) {
+        return [];
+    }
     const dadosComNotasCalculadas = dados.map(item => {
         const notaPonderada =
             item.otimizacao * 0.25 +
@@ -81,11 +86,15 @@ function calcularRanking(dados, limiteOrcamentario = 10) {
         }));
 }
 
-const rankingData = calcularRanking(exemploData, 10);
-const dadosExemploComNotas = calcularRanking(exemploData, exemploData.length);
-
 
 export default function Home() {
+  const [colaboradores, setColaboradores] = useState(exemploData);
+  const rankingData = calcularRanking(colaboradores, 10);
+
+  const handleClearData = () => {
+    setColaboradores([]);
+  };
+
   return (
     <div className="container mx-auto p-4 md:p-8">
       <header className="text-center mb-8">
@@ -249,6 +258,10 @@ export default function Home() {
                   <Button>
                     <Download className="mr-2 h-4 w-4" />
                     Exportar Ranking
+                  </Button>
+                  <Button variant="destructive" onClick={handleClearData}>
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Limpar Tabela
                   </Button>
                 </div>
               </CardHeader>
