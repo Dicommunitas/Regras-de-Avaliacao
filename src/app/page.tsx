@@ -160,7 +160,7 @@ export default function Home() {
       icon: <Target />,
       title: "Otimização",
       weight: "25%",
-      desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
+      desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para concessão de nível. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
     },
     {
       icon: <LineChart />,
@@ -178,13 +178,13 @@ export default function Home() {
       icon: <BookOpen />,
       title: "Participação em capacitações/projetos",
       weight: "15%",
-      desc: "Incentiva o desenvolvimento contínuo. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos, dependendo do valor agregado por suas iniciativas.",
+      desc: "Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos ou não, dependendo do valor agregado por suas iniciativas.",
     },
     {
       icon: <BrainCircuit />,
       title: "Proficiência e Autonomia",
       weight: "10%",
-      desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência."
+      desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência.",
     },
     {
       icon: <Users />,
@@ -199,7 +199,7 @@ export default function Home() {
     return (
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full text-muted-foreground hover:bg-primary hover:text-primary-foreground">
             <Info className="h-4 w-4" />
           </Button>
         </DialogTrigger>
@@ -264,7 +264,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <p>
-                  A progressão salarial fundamenta-se na gestão estratégica dos recursos, buscando a equidade entre os colaboradores e a otimização do orçamento disponível.
+                  A concessão de nível salarial fundamenta-se na gestão estratégica dos recursos, buscando a equidade entre os colaboradores e a otimização do orçamento disponível.
                   </p>
                 </CardContent>
               </Card>
@@ -285,7 +285,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-semibold">Otimização (25%)</h4>
                       <p className="text-muted-foreground text-sm">
-                        A pontuação visa priorizar os colaboradores que estão no ciclo ideal para progressão. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.
+                        A pontuação visa priorizar os colaboradores que estão no ciclo ideal para concessão de nível. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.
                       </p>
                     </div>
                     <div>
@@ -303,8 +303,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-semibold">Participação (15%)</h4>
                       <p className="text-muted-foreground text-sm">
-                        Incentiva o desenvolvimento contínuo. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos, dependendo do valor agregado por suas iniciativas.
-                      </p>
+Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos ou não, dependendo do valor agregado por suas iniciativas.                      </p>
                     </div>
                      <div>
                       <h4 className="font-semibold">Proficiência e Autonomia (10%)</h4>
