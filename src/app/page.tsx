@@ -42,6 +42,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const exemploData = [
     { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 89, tempo: 5, distorcoes: 73, desempenho: 98, participacao: 67 },
@@ -66,7 +68,7 @@ const exemploData = [
     { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 }
 ];
 
-function calcularRanking(dados, limiteOrcamentario = 10) {
+function calcularRanking(dados, limiteOrcamentario) {
     if (!dados) {
         return [];
     }
@@ -96,7 +98,8 @@ function calcularRanking(dados, limiteOrcamentario = 10) {
 
 export default function Home() {
   const [colaboradores, setColaboradores] = useState(exemploData);
-  const rankingData = calcularRanking(colaboradores, 10);
+  const [limiteOrcamentario, setLimiteOrcamentario] = useState(10);
+  const rankingData = calcularRanking(colaboradores, limiteOrcamentario);
 
   const handleClearData = () => {
     setColaboradores([]);
@@ -258,7 +261,17 @@ export default function Home() {
                       quem será contemplado.
                     </CardDescription>
                   </div>
-                  <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                  <div className="flex flex-col sm:flex-row items-end sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                    <div className="grid w-full max-w-sm items-center gap-1.5">
+                      <Label htmlFor="limite">Limite Orçamentário</Label>
+                      <Input 
+                        type="number" 
+                        id="limite" 
+                        value={limiteOrcamentario} 
+                        onChange={(e) => setLimiteOrcamentario(Number(e.target.value))}
+                        className="w-full sm:w-auto"
+                      />
+                    </div>
                     <Button variant="outline" className="w-full sm:w-auto justify-center">
                       <Upload className="mr-2 h-4 w-4" />
                       Importar Dados
