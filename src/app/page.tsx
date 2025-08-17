@@ -44,26 +44,26 @@ import {
 } from "@/components/ui/alert-dialog";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82 },
-    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85 },
-    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87 },
-    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95 }
+    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 89, tempo: 5, distorcoes: 73, desempenho: 98, participacao: 67 },
+    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 77, tempo: 3, distorcoes: 89, desempenho: 90, participacao: 85 },
+    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 84, tempo: 8, distorcoes: 73, desempenho: 95, participacao: 82 },
+    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 85, tempo: 10, distorcoes: 78, desempenho: 82, participacao: 87 },
+    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 79, tempo: 2, distorcoes: 95, desempenho: 91, participacao: 90 },
+    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 89, tempo: 6, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 84, tempo: 4, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 87, tempo: 9, distorcoes: 89, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 89, tempo: 12, distorcoes: 87, desempenho: 85, participacao: 95 },
+    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 84, tempo: 5, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 89, tempo: 3, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 79, tempo: 11, distorcoes: 95, desempenho: 91, participacao: 90 },
+    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 89, tempo: 1, distorcoes: 73, desempenho: 98, participacao: 67 },
+    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 77, tempo: 6, distorcoes: 89, desempenho: 90, participacao: 85 },
+    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 84, tempo: 8, distorcoes: 73, desempenho: 95, participacao: 82 },
+    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 85, tempo: 4, distorcoes: 78, desempenho: 82, participacao: 87 },
+    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 89, tempo: 9, distorcoes: 87, desempenho: 87, participacao: 95 },
+    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 84, tempo: 2, distorcoes: 95, desempenho: 85, participacao: 87 },
+    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 89, tempo: 7, distorcoes: 87, desempenho: 85, participacao: 95 }
 ];
 
 function calcularRanking(dados, limiteOrcamentario = 10) {
@@ -90,10 +90,6 @@ function calcularRanking(dados, limiteOrcamentario = 10) {
             ...item,
             ranking: index + 1,
             contemplado: index < limiteOrcamentario,
-            motivoExclusao:
-                index >= limiteOrcamentario
-                    ? "Não contemplado devido ao limite orçamentário"
-                    : "",
         }));
 }
 
@@ -303,9 +299,8 @@ export default function Home() {
                         <TableHead>Grupo</TableHead>
                         <TableHead>Colaborador</TableHead>
                         <TableHead>Nota Ponderada</TableHead>
-                        <TableHead>Tempo Casa</TableHead>
+                        <TableHead>Tempo de Casa (anos)</TableHead>
                         <TableHead>Status</TableHead>
-                        <TableHead>Motivo Exclusão</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -330,7 +325,6 @@ export default function Home() {
                               </Badge>
                             )}
                           </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">{item.motivoExclusao}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -377,5 +371,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
