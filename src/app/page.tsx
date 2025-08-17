@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Award,
   BookOpen,
@@ -121,6 +121,212 @@ function calcularRanking(dados, limiteOrcamentario) {
         }));
 }
 
+const criterios = [
+  {
+    icon: <Target />,
+    title: "Otimização",
+    weight: "25%",
+    desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para concessão de nível. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
+  },
+  {
+    icon: <LineChart />,
+    title: "Distorções entre pares",
+    weight: "30%",
+    desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
+  },
+  {
+    icon: <Award />,
+    title: "Desempenho técnico e comportamental",
+    weight: "20%",
+    desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
+  },
+  {
+    icon: <BookOpen />,
+    title: "Participação em capacitações/projetos",
+    weight: "15%",
+    desc: "Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos ou não, dependendo do valor agregado por suas iniciativas.",
+  },
+  {
+    icon: <BrainCircuit />,
+    title: "Proficiência e Autonomia",
+    weight: "10%",
+    desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência.",
+  },
+  {
+    icon: <Users />,
+    title: "Tempo de casa",
+    weight: "Desempate",
+    desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
+  },
+];
+
+const InfoPopup = ({ criterioIndex }) => {
+  const criterio = criterios[criterioIndex];
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full text-muted-foreground hover:bg-primary hover:text-primary-foreground">
+          <Info className="h-4 w-4" />
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <Card className="border-0 shadow-none">
+          <CardHeader className="flex flex-row items-center justify-between p-4">
+            <div className="flex items-center gap-3">
+              {criterio.icon}
+              <CardTitle className="text-base">{criterio.title}</CardTitle>
+            </div>
+            <Badge variant="outline">{criterio.weight}</Badge>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <p className="text-muted-foreground">{criterio.desc}</p>
+          </CardContent>
+        </Card>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const ColaboradorForm = ({ isFormOpen, setIsFormOpen, isEditMode, formData, handleInputChange, handleRadioChange, handleFormSubmit, setIsEditMode }) => (
+  <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+    <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogHeader>
+        <DialogTitle>{isEditMode ? 'Editar Colaborador' : 'Incluir Novo Colaborador'}</DialogTitle>
+      </DialogHeader>
+        <div className="grid gap-6 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="grupo" className="text-right">Grupo</Label>
+            <Input id="grupo" value={formData.grupo} onChange={handleInputChange} className="col-span-3" />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="colaborador" className="text-right">Colaborador</Label>
+            <Input id="colaborador" value={formData.colaborador} onChange={handleInputChange} className="col-span-3" />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="tempo" className="text-right">Tempo de Casa (anos)</Label>
+            <Input id="tempo" type="number" value={formData.tempo} onChange={handleInputChange} className="col-span-3" />
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Label>Otimização</Label>
+              <InfoPopup criterioIndex={0} />
+            </div>
+            <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(formData.otimizacao)} className="gap-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="100" id="otimizacao-100" />
+                <Label htmlFor="otimizacao-100">12 meses (Nota 100)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="50" id="otimizacao-50" />
+                <Label htmlFor="otimizacao-50">6 meses (Nota 50)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="0" id="otimizacao-0" />
+                <Label htmlFor="otimizacao-0">0 ou 18 meses (Nota 0)</Label>
+              </div>
+            </RadioGroup>
+          </div>
+          
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Label>Distorções (defasagem salarial)</Label>
+              <InfoPopup criterioIndex={1} />
+            </div>
+            <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(formData.distorcoes)} className="gap-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="100" id="distorcoes-100" />
+                <Label htmlFor="distorcoes-100">Existe par com 2 níveis ou mais acima (Nota 100)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="50" id="distorcoes-50" />
+                <Label htmlFor="distorcoes-50">Existe par com 1 nível acima (Nota 50)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="0" id="distorcoes-0" />
+                <Label htmlFor="distorcoes-0">Sem pares com níveis acima (Nota 0)</Label>
+              </div>
+            </RadioGroup>
+          </div>
+          
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Label>Desempenho (avaliação GDR)</Label>
+              <InfoPopup criterioIndex={2} />
+            </div>
+            <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(formData.desempenho)} className="gap-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="100" id="desempenho-100" />
+                <Label htmlFor="desempenho-100">Acima ou igual a 75% (Nota 100)</Label>
+              </div>
+               <div className="flex items-center space-x-2">
+                <RadioGroupItem value="0" id="desempenho-0" />
+                <Label htmlFor="desempenho-0">Abaixo de 75% (Nota 0)</Label>
+              </div>
+            </RadioGroup>
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Label>Participação (cursos, certificações, projetos)</Label>
+              <InfoPopup criterioIndex={3} />
+            </div>
+            <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(formData.participacao)} className="gap-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="100" id="participacao-100" />
+                <Label htmlFor="participacao-100">Sim (Nota 100)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="0" id="participacao-0" />
+                <Label htmlFor="participacao-0">Não (Nota 0)</Label>
+              </div>
+            </RadioGroup>
+            {formData.participacao === 100 && (
+              <div className="grid w-full gap-1.5 mt-2">
+                <Label htmlFor="participacaoDescricao">Descreva qual:</Label>
+                <Textarea 
+                  id="participacaoDescricao" 
+                  value={formData.participacaoDescricao} 
+                  onChange={handleInputChange}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Label>Proficiência e Autonomia</Label>
+              <InfoPopup criterioIndex={4} />
+            </div>
+            <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(formData.proficiencia)} className="gap-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="100" id="proficiencia-100" />
+                <Label htmlFor="proficiencia-100">Sim (Nota 100)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="50" id="proficiencia-50" />
+                <Label htmlFor="proficiencia-50">Parcialmente (Nota 50)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="0" id="proficiencia-0" />
+                <Label htmlFor="proficiencia-0">Não (Nota 0)</Label>
+              </div>
+            </RadioGroup>
+          </div>
+        </div>
+      <DialogFooter>
+        <DialogClose asChild>
+          <Button type="button" variant="secondary" onClick={() => {
+            setIsFormOpen(false);
+            setIsEditMode(false);
+          }}>Cancelar</Button>
+        </DialogClose>
+        <Button onClick={handleFormSubmit}>{isEditMode ? 'Salvar Alterações' : 'Adicionar'}</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+);
+
 
 export default function Home() {
   const [colaboradores, setColaboradores] = useState(exemploData);
@@ -173,212 +379,6 @@ export default function Home() {
     setIsFormOpen(true);
   };
   
-  const criterios = [
-    {
-      icon: <Target />,
-      title: "Otimização",
-      weight: "25%",
-      desc: "A pontuação visa priorizar os colaboradores que estão no ciclo ideal para concessão de nível. A nota é atribuída com base no tempo desde a última concessão de nível, seguindo uma pontuação decrescente: máxima para 12 meses, média para 6 meses e nula para recém-contemplados.",
-    },
-    {
-      icon: <LineChart />,
-      title: "Distorções entre pares",
-      weight: "30%",
-      desc: "Este critério busca corrigir desequilíbrios salariais e promover a equidade. A nota é calculada com base na defasagem salarial do colaborador em comparação com seus pares — profissionais da mesma área e com até três anos de diferença no tempo de casa. Quanto maior a defasagem identificada, maior a pontuação.",
-    },
-    {
-      icon: <Award />,
-      title: "Desempenho técnico e comportamental",
-      weight: "20%",
-      desc: "O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. As notas dos supervisores são normalizadas para garantir que o primeiro colocado de cada grupo tenha a mesma pontuação.",
-    },
-    {
-      icon: <BookOpen />,
-      title: "Participação em capacitações/projetos",
-      weight: "15%",
-      desc: "Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos ou não, dependendo do valor agregado por suas iniciativas.",
-    },
-    {
-      icon: <BrainCircuit />,
-      title: "Proficiência e Autonomia",
-      weight: "10%",
-      desc: "Avalia se o colaborador opera e atua com proficiência e autonomia em todas as suas áreas de responsabilidade, demonstrando domínio técnico e independência.",
-    },
-    {
-      icon: <Users />,
-      title: "Tempo de casa",
-      weight: "Desempate",
-      desc: "Utilizado como critério de desempate caso dois ou mais colaboradores tenham a mesma nota ponderada final.",
-    },
-  ];
-
-  const InfoPopup = ({ criterioIndex }) => {
-    const criterio = criterios[criterioIndex];
-    return (
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full text-muted-foreground hover:bg-primary hover:text-primary-foreground">
-            <Info className="h-4 w-4" />
-          </Button>
-        </DialogTrigger>
-        <DialogContent className="sm:max-w-md">
-          <Card className="border-0 shadow-none">
-            <CardHeader className="flex flex-row items-center justify-between p-4">
-              <div className="flex items-center gap-3">
-                {criterio.icon}
-                <CardTitle className="text-base">{criterio.title}</CardTitle>
-              </div>
-              <Badge variant="outline">{criterio.weight}</Badge>
-            </CardHeader>
-            <CardContent className="p-4 pt-0">
-              <p className="text-muted-foreground">{criterio.desc}</p>
-            </CardContent>
-          </Card>
-        </DialogContent>
-      </Dialog>
-    );
-  };
-
-  const ColaboradorForm = () => (
-    <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{isEditMode ? 'Editar Colaborador' : 'Incluir Novo Colaborador'}</DialogTitle>
-        </DialogHeader>
-          <div className="grid gap-6 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="grupo" className="text-right">Grupo</Label>
-              <Input id="grupo" value={formData.grupo} onChange={handleInputChange} className="col-span-3" />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="colaborador" className="text-right">Colaborador</Label>
-              <Input id="colaborador" value={formData.colaborador} onChange={handleInputChange} className="col-span-3" />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="tempo" className="text-right">Tempo de Casa (anos)</Label>
-              <Input id="tempo" type="number" value={formData.tempo} onChange={handleInputChange} className="col-span-3" />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label>Otimização</Label>
-                <InfoPopup criterioIndex={0} />
-              </div>
-              <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(formData.otimizacao)} className="gap-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="100" id="otimizacao-100" />
-                  <Label htmlFor="otimizacao-100">12 meses (Nota 100)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="50" id="otimizacao-50" />
-                  <Label htmlFor="otimizacao-50">6 meses (Nota 50)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="0" id="otimizacao-0" />
-                  <Label htmlFor="otimizacao-0">0 ou 18 meses (Nota 0)</Label>
-                </div>
-              </RadioGroup>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label>Distorções (defasagem salarial)</Label>
-                <InfoPopup criterioIndex={1} />
-              </div>
-              <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(formData.distorcoes)} className="gap-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="100" id="distorcoes-100" />
-                  <Label htmlFor="distorcoes-100">Existe par com 2 níveis ou mais acima (Nota 100)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="50" id="distorcoes-50" />
-                  <Label htmlFor="distorcoes-50">Existe par com 1 nível acima (Nota 50)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="0" id="distorcoes-0" />
-                  <Label htmlFor="distorcoes-0">Sem pares com níveis acima (Nota 0)</Label>
-                </div>
-              </RadioGroup>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label>Desempenho (avaliação GDR)</Label>
-                <InfoPopup criterioIndex={2} />
-              </div>
-              <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(formData.desempenho)} className="gap-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="100" id="desempenho-100" />
-                  <Label htmlFor="desempenho-100">Acima ou igual a 75% (Nota 100)</Label>
-                </div>
-                 <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="0" id="desempenho-0" />
-                  <Label htmlFor="desempenho-0">Abaixo de 75% (Nota 0)</Label>
-                </div>
-              </RadioGroup>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label>Participação (cursos, certificações, projetos)</Label>
-                <InfoPopup criterioIndex={3} />
-              </div>
-              <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(formData.participacao)} className="gap-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="100" id="participacao-100" />
-                  <Label htmlFor="participacao-100">Sim (Nota 100)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="0" id="participacao-0" />
-                  <Label htmlFor="participacao-0">Não (Nota 0)</Label>
-                </div>
-              </RadioGroup>
-              {formData.participacao === 100 && (
-                <div className="grid w-full gap-1.5 mt-2">
-                  <Label htmlFor="participacaoDescricao">Descreva qual:</Label>
-                  <Textarea 
-                    id="participacaoDescricao" 
-                    value={formData.participacaoDescricao} 
-                    onChange={handleInputChange}
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label>Proficiência e Autonomia</Label>
-                <InfoPopup criterioIndex={4} />
-              </div>
-              <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(formData.proficiencia)} className="gap-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="100" id="proficiencia-100" />
-                  <Label htmlFor="proficiencia-100">Sim (Nota 100)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="50" id="proficiencia-50" />
-                  <Label htmlFor="proficiencia-50">Parcialmente (Nota 50)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="0" id="proficiencia-0" />
-                  <Label htmlFor="proficiencia-0">Não (Nota 0)</Label>
-                </div>
-              </RadioGroup>
-            </div>
-          </div>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button type="button" variant="secondary" onClick={() => {
-              setIsFormOpen(false);
-              setIsEditMode(false);
-            }}>Cancelar</Button>
-          </DialogClose>
-          <Button onClick={handleFormSubmit}>{isEditMode ? 'Salvar Alterações' : 'Adicionar'}</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-
   return (
     <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
       <div className="container mx-auto max-w-7xl">
@@ -616,10 +616,17 @@ Incentiva o desenvolvimento contínuo através da participação em cursos, cert
             </div>
           </TabsContent>
         </Tabs>
-        <ColaboradorForm />
+        <ColaboradorForm
+            isFormOpen={isFormOpen}
+            setIsFormOpen={setIsFormOpen}
+            isEditMode={isEditMode}
+            formData={formData}
+            handleInputChange={handleInputChange}
+            handleRadioChange={handleRadioChange}
+            handleFormSubmit={handleFormSubmit}
+            setIsEditMode={setIsEditMode}
+        />
       </div>
     </div>
   );
 }
-
-    
