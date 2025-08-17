@@ -1,31 +1,340 @@
-import { Mountain } from "lucide-react";
+"use client";
+
+import {
+  Award,
+  BookOpen,
+  Calculator,
+  LineChart,
+  Target,
+  Users,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { UploadDataForm } from "@/components/upload-data-form";
-import { EvaluationResults } from "@/components/evaluation-results";
+
+const exemploData = [
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 1', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 83.5 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 2', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 82.8 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 85.4 },
+    { grupo: 'Grupo 1', colaborador: 'Colaborador 4', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 84.8 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 87.4 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
+    { grupo: 'Grupo 2', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 1', otimizacao: 87, tempo: 87, distorcoes: 89, desempenho: 85, participacao: 95, notaPonderada: 88.1 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
+    { grupo: 'Grupo 3', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 1', otimizacao: 79, tempo: 95, distorcoes: 95, desempenho: 91, participacao: 90, notaPonderada: 87.4 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 88, distorcoes: 73, desempenho: 98, participacao: 67, notaPonderada: 83.5 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 3', otimizacao: 77, tempo: 82, distorcoes: 89, desempenho: 90, participacao: 85, notaPonderada: 82.8 },
+    { grupo: 'Grupo 4', colaborador: 'Colaborador 4', otimizacao: 84, tempo: 96, distorcoes: 73, desempenho: 95, participacao: 82, notaPonderada: 85.4 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 1', otimizacao: 85, tempo: 95, distorcoes: 78, desempenho: 82, participacao: 87, notaPonderada: 84.8 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 2', otimizacao: 89, tempo: 84, distorcoes: 87, desempenho: 87, participacao: 95, notaPonderada: 87.7 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 3', otimizacao: 84, tempo: 95, distorcoes: 95, desempenho: 85, participacao: 87, notaPonderada: 88.1 },
+    { grupo: 'Grupo 5', colaborador: 'Colaborador 4', otimizacao: 89, tempo: 89, distorcoes: 87, desempenho: 85, participacao: 95, notaPonderada: 88.4 }
+];
+
+function calcularRanking(dados, limiteOrcamentario = 2) {
+  return dados
+    .sort((a, b) => b.notaPonderada - a.notaPonderada)
+    .map((item, index) => ({
+      ...item,
+      ranking: index + 1,
+      contemplado: index < limiteOrcamentario,
+      motivoExclusao:
+        index >= limiteOrcamentario
+          ? "Não contemplado devido ao limite orçamentário"
+          : "",
+    }));
+}
+
+const rankingData = calcularRanking(exemploData, 10);
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <header className="flex items-center h-16 px-4 border-b shrink-0 md:px-6">
-        <div className="flex items-center gap-2">
-          <Mountain className="w-6 h-6" />
-          <span className="text-lg font-semibold">MeritRank</span>
-        </div>
+    <div className="container mx-auto p-4 md:p-8">
+      <header className="text-center mb-8">
+        <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          Regras de Avaliação de Progressão Salarial
+        </h1>
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          Sistema transparente e justo para concessão de níveis salariais
+          baseado em critérios objetivos e mérito profissional
+        </p>
       </header>
-      <main className="flex-1 p-4 md:p-8 lg:p-10">
-        <Tabs defaultValue="evaluation" className="w-full max-w-4xl mx-auto">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="evaluation">Resultados da Avaliação</TabsTrigger>
-            <TabsTrigger value="upload">Enviar Dados</TabsTrigger>
-          </TabsList>
-          <TabsContent value="evaluation" className="mt-6">
-            <EvaluationResults />
-          </TabsContent>
-          <TabsContent value="upload" className="mt-6">
-            <UploadDataForm />
-          </TabsContent>
-        </Tabs>
-      </main>
+
+      <Tabs defaultValue="regras" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+          <TabsTrigger value="regras">Regras</TabsTrigger>
+          <TabsTrigger value="criterios">Critérios</TabsTrigger>
+          <TabsTrigger value="exemplos">Exemplos</TabsTrigger>
+          <TabsTrigger value="ranking">Ranking</TabsTrigger>
+        </TabsList>
+        <TabsContent value="regras" className="mt-6">
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calculator />
+                  Objetivo da Progressão Salarial
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>
+                  Estabelecer critérios claros, objetivos e justos para a
+                  concessão de nível salarial, respeitando as limitações
+                  orçamentárias e evitando discrepâncias entre colaboradores de
+                  mesma área e conhecimento técnico.
+                </p>
+              </CardContent>
+            </Card>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Critério Básico</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>
+                    A progressão salarial por mérito será concedida a cada{" "}
+                    <strong>12 meses</strong>, com planejamento orçamentário
+                    prévio para garantir sua execução.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Prazos por Desempenho</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary">≥ 75%</Badge>
+                    <span className="text-sm text-muted-foreground">
+                      Progressão automática aos 18 meses se não contemplado em 12
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="destructive">&lt; 75%</Badge>
+                    <span className="text-sm text-muted-foreground">
+                      Progressão apenas aos 18-24 meses, mediante reavaliação
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Metodologia de Cálculo</CardTitle>
+                <CardDescription>
+                  Como é calculada a nota ponderada de cada colaborador
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="p-4 bg-muted rounded-lg">
+                  <code className="text-sm text-muted-foreground break-words">
+                    Nota Ponderada = (Otimização × 0.30) + (Tempo de Casa ×
+                    0.20) + (Distorções × 0.20) + (Desempenho × 0.15) +
+                    (Participação × 0.15)
+                  </code>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+        <TabsContent value="criterios" className="mt-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                icon: <Target />,
+                title: "Otimização dos 18 meses",
+                weight: "30%",
+                desc: "Prioridade para quem está há mais tempo sem progressão",
+              },
+              {
+                icon: <Users />,
+                title: "Tempo de casa",
+                weight: "20%",
+                desc: "Colaboradores com maior tempo na instituição",
+              },
+              {
+                icon: <LineChart />,
+                title: "Distorções entre pares",
+                weight: "20%",
+                desc: "Correção de desigualdades entre colegas da mesma área",
+              },
+              {
+                icon: <Award />,
+                title: "Desempenho técnico e comportamental",
+                weight: "15%",
+                desc: "Conforme avaliação formal (nota mínima de 75% sugerida)",
+              },
+              {
+                icon: <BookOpen />,
+                title: "Participação em capacitações/projetos",
+                weight: "15%",
+                desc: "Cursos, treinamentos ou projetos relevantes",
+              },
+            ].map((item, index) => (
+              <Card key={index}>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {item.icon}
+                    <CardTitle className="text-base">{item.title}</CardTitle>
+                  </div>
+                  <Badge variant="outline">{item.weight}</Badge>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{item.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent value="exemplos" className="mt-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Dados dos Grupos de Exemplo</CardTitle>
+              <CardDescription>
+                Exemplo prático com 5 grupos de 4 pessoas cada, mostrando as
+                notas por critério e a nota ponderada final
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Grupo</TableHead>
+                      <TableHead>Colaborador</TableHead>
+                      <TableHead>Otimização (30%)</TableHead>
+                      <TableHead>Tempo Casa (20%)</TableHead>
+                      <TableHead>Distorções (20%)</TableHead>
+                      <TableHead>Desempenho (15%)</TableHead>
+                      <TableHead>Participação (15%)</TableHead>
+                      <TableHead className="font-bold">Nota Ponderada</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {exemploData.map((item, index) => (
+                      <TableRow key={index}>
+                        <TableCell>{item.grupo}</TableCell>
+                        <TableCell>{item.colaborador}</TableCell>
+                        <TableCell>{item.otimizacao}</TableCell>
+                        <TableCell>{item.tempo}</TableCell>
+                        <TableCell>{item.distorcoes}</TableCell>
+                        <TableCell>{item.desempenho}</TableCell>
+                        <TableCell>{item.participacao}</TableCell>
+                        <TableCell className="font-bold">{item.notaPonderada}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="ranking" className="mt-6">
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Ranking Geral e Exclusões</CardTitle>
+                <CardDescription>
+                  Ranking final baseado nas notas ponderadas, com indicação de
+                  quem será contemplado e os motivos de exclusão
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Ranking</TableHead>
+                        <TableHead>Grupo</TableHead>
+                        <TableHead>Colaborador</TableHead>
+                        <TableHead>Nota Ponderada</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Motivo Exclusão</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {rankingData.map((item) => (
+                        <TableRow
+                          key={item.ranking}
+                          className={item.contemplado ? "row-contemplado" : "row-nao-contemplado"}
+                        >
+                          <TableCell className="font-bold">#{item.ranking}</TableCell>
+                          <TableCell>{item.grupo}</TableCell>
+                          <TableCell>{item.colaborador}</TableCell>
+                          <TableCell className="font-bold">{item.notaPonderada}</TableCell>
+                          <TableCell>
+                            {item.contemplado ? (
+                              <Badge className="bg-green-600 hover:bg-green-700 text-white">
+                                Contemplado
+                              </Badge>
+                            ) : (
+                              <Badge variant="destructive">
+                                Não Contemplado
+                              </Badge>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">{item.motivoExclusao}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Seção para Dados Reais</CardTitle>
+                <CardDescription>
+                  Esta seção será utilizada para inserir os dados reais dos
+                  colaboradores quando disponíveis
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <h4 className="font-semibold mb-2">
+                  Instruções para Preenchimento:
+                </h4>
+                <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                  <li>
+                    Substitua os dados de exemplo pelos dados reais dos
+                    colaboradores
+                  </li>
+                  <li>Mantenha a mesma estrutura de colunas</li>
+                  <li>Ajuste os pesos dos critérios se necessário</li>
+                  <li>
+                    Defina o limite orçamentário (número de colaboradores que
+                    podem ser contemplados)
+                  </li>
+                  <li>
+                    Execute novamente o script de cálculo para gerar o ranking
+                    atualizado
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
