@@ -6,11 +6,9 @@ import {
   Award,
   BookOpen,
   Calculator,
-  Download,
   LineChart,
   Target,
   Trash2,
-  Upload,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -261,7 +259,7 @@ export default function Home() {
                       quem será contemplado.
                     </CardDescription>
                   </div>
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                  <div className="flex flex-col space-y-2 w-full sm:w-auto">
                     <div className="grid w-full max-w-sm items-center gap-1.5">
                       <Label htmlFor="limite">Limite Orçamentário</Label>
                       <Input 
@@ -272,14 +270,6 @@ export default function Home() {
                         className="w-full sm:w-auto"
                       />
                     </div>
-                    <Button variant="outline" className="w-full sm:w-auto justify-center">
-                      <Upload className="mr-2 h-4 w-4" />
-                      Importar Dados
-                    </Button>
-                    <Button className="w-full sm:w-auto justify-center">
-                      <Download className="mr-2 h-4 w-4" />
-                      Exportar Ranking
-                    </Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
                         <Button variant="destructive" className="w-full sm:w-auto justify-center">
