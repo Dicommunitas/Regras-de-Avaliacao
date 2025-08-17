@@ -159,7 +159,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-semibold">Desempenho (20%)</h4>
                     <p className="text-muted-foreground text-sm">
-                      A performance é baseada na avaliação do GDR, com uma nota mínima de 75% para elegibilidade. As notas dos supervisores serão normalizadas, de modo que o primeiro colocado de cada grupo receba a mesma pontuação, cabendo ao supervisor a decisão sobre de eliminar os primeiros da lista se estes não se enquadrarem na otimização máxima de 12 meses para aumentar a chance do seu candidato principal.
+                      O desempenho é avaliado pelo GDR, sendo necessário atingir no mínimo 75% para ser elegível. Para garantir a equidade entre as equipes, as notas dos supervisores são normalizadas, de modo que o colaborador mais bem avaliado de cada grupo receba a mesma pontuação. Caso o candidato principal de um supervisor não atenda ao critério de 12 meses para otimização máxima, o supervisor pode optar por não indicá-lo, aumentando as chances de outros membros de sua equipe.
                     </p>
                   </div>
                   <div>
