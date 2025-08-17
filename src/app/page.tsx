@@ -358,7 +358,7 @@ export default function Home() {
                                   </div>
                                   <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="0" id="otimizacao-0" />
-                                    <Label htmlFor="otimizacao-0">0 ou 18+ meses (Nota 0)</Label>
+                                    <Label htmlFor="otimizacao-0">0 ou 18 meses (Nota 0)</Label>
                                   </div>
                                 </RadioGroup>
                               </div>
