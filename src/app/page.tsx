@@ -103,41 +103,18 @@ export default function Home() {
                 </p>
               </CardContent>
             </Card>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Critério Básico</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p>
-                    A progressão salarial por mérito será concedida a cada{" "}
-                    <strong>12 meses</strong>, com planejamento orçamentário
-                    prévio para garantir sua execução.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Prazos por Desempenho</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary">≥ 75%</Badge>
-                    <span className="text-sm text-muted-foreground">
-                      Progressão automática aos 18 meses se não contemplado em 12
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="destructive">&lt; 75%</Badge>
-                    <span className="text-sm text-muted-foreground">
-                      Progressão apenas aos 18-24 meses, mediante reavaliação
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
+            <Card>
+              <CardHeader>
+                <CardTitle>Critério Básico</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>
+                  A progressão salarial por mérito será concedida a cada{" "}
+                  <strong>12 meses</strong>, com planejamento orçamentário
+                  prévio para garantir sua execução.
+                </p>
+              </CardContent>
+            </Card>
             <Card>
               <CardHeader>
                 <CardTitle>Metodologia de Cálculo</CardTitle>
