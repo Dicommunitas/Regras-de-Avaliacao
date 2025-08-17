@@ -61,15 +61,17 @@
 
 @layer utilities {
   .row-contemplado {
-    @apply bg-green-100;
+    @apply bg-green-100/50;
   }
   .dark .row-contemplado {
     @apply bg-green-900/50;
   }
   .row-nao-contemplado {
-    @apply bg-red-100;
+    @apply bg-red-100/50;
   }
   .dark .row-nao-contemplado {
     @apply bg-red-900/50;
   }
 }
+
+    
