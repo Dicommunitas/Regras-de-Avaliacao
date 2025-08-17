@@ -199,8 +199,8 @@ export default function Home() {
     return (
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full hover:bg-muted">
-            <Info className="h-4 w-4 text-muted-foreground" />
+          <Button variant="ghost" size="icon" className="h-5 w-5 rounded-full hover:bg-muted text-muted-foreground hover:text-accent-foreground">
+            <Info className="h-4 w-4" />
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-md">
@@ -303,7 +303,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-semibold">Participação (15%)</h4>
                       <p className="text-muted-foreground text-sm">
-                        Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos (15%) ou não, dependendo do valor agregado por suas iniciativas.
+                        Incentiva o desenvolvimento contínuo através da participação em cursos, certificações ou projetos estratégicos. A critério do gerente, e com base em justificativas práticas, o colaborador pode receber a totalidade dos pontos, dependendo do valor agregado por suas iniciativas.
                       </p>
                     </div>
                      <div>
@@ -614,3 +614,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
