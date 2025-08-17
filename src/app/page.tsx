@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Award,
   BookOpen,
@@ -58,29 +58,30 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 
 const exemploData = [
-    { grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS', proficiencia: 100 },
-    { grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 50, tempo: 3, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
-    { grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 100, tempo: 8, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Interno X', proficiencia: 100 },
-    { grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 100, tempo: 10, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
-    { grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Liderança', proficiencia: 100 },
-    { grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 50, tempo: 6, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação PMP', proficiencia: 50 },
-    { grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 100, tempo: 4, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
-    { grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 0, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Y', proficiencia: 100 },
-    { grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 50, tempo: 9, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
-    { grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 100, tempo: 12, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Gestão Ágil', proficiencia: 100 },
-    { grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 50, tempo: 5, distorcoes: 100, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
-    { grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 100, tempo: 3, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação ITIL', proficiencia: 100 },
-    { grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 0, tempo: 11, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Z', proficiencia: 50 },
-    { grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 100, tempo: 1, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 100 },
-    { grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 50, tempo: 6, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação Scrum', proficiencia: 0 },
-    { grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 100, tempo: 8, distorcoes: 50, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
-    { grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 100, tempo: 4, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Oratória', proficiencia: 100 },
-    { grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 50, tempo: 9, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
-    { grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto W', proficiencia: 100 },
-    { grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 100, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 }
-];
+    { id: 1, grupo: 'Grupo 1', colaborador: 'Ana Silva', otimizacao: 100, tempo: 5, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação AWS', proficiencia: 100 },
+    { id: 2, grupo: 'Grupo 1', colaborador: 'Bruno Costa', otimizacao: 50, tempo: 3, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { id: 3, grupo: 'Grupo 1', colaborador: 'Carla Dias', otimizacao: 100, tempo: 8, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Interno X', proficiencia: 100 },
+    { id: 4, grupo: 'Grupo 1', colaborador: 'Daniel Souza', otimizacao: 100, tempo: 10, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { id: 5, grupo: 'Grupo 2', colaborador: 'Eduarda Lima', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Liderança', proficiencia: 100 },
+    { id: 6, grupo: 'Grupo 2', colaborador: 'Felipe Alves', otimizacao: 50, tempo: 6, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação PMP', proficiencia: 50 },
+    { id: 7, grupo: 'Grupo 2', colaborador: 'Gabriela Melo', otimizacao: 100, tempo: 4, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { id: 8, grupo: 'Grupo 2', colaborador: 'Heitor Santos', otimizacao: 0, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Y', proficiencia: 100 },
+    { id: 9, grupo: 'Grupo 3', colaborador: 'Isabela Rocha', otimizacao: 50, tempo: 9, distorcoes: 100, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { id: 10, grupo: 'Grupo 3', colaborador: 'João Mendes', otimizacao: 100, tempo: 12, distorcoes: 50, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Gestão Ágil', proficiencia: 100 },
+    { id: 11, grupo: 'Grupo 3', colaborador: 'Laura Ferreira', otimizacao: 50, tempo: 5, distorcoes: 100, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { id: 12, grupo: 'Grupo 3', colaborador: 'Marcos Pinto', otimizacao: 100, tempo: 3, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação ITIL', proficiencia: 100 },
+    { id: 13, grupo: 'Grupo 4', colaborador: 'Natália Cunha', otimizacao: 0, tempo: 11, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto Z', proficiencia: 50 },
+    { id: 14, grupo: 'Grupo 4', colaborador: 'Otávio Castro', otimizacao: 100, tempo: 1, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 100 },
+    { id: 15, grupo: 'Grupo 4', colaborador: 'Patrícia Gomes', otimizacao: 50, tempo: 6, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Certificação Scrum', proficiencia: 0 },
+    { id: 16, grupo: 'Grupo 4', colaborador: 'Rafael Barbosa', otimizacao: 100, tempo: 8, distorcoes: 50, desempenho: 0, participacao: 0, participacaoDescricao: '', proficiencia: 50 },
+    { id: 17, grupo: 'Grupo 5', colaborador: 'Sofia Ribeiro', otimizacao: 100, tempo: 4, distorcoes: 0, desempenho: 100, participacao: 100, participacaoDescricao: 'Curso de Oratória', proficiencia: 100 },
+    { id: 18, grupo: 'Grupo 5', colaborador: 'Thiago Nogueira', otimizacao: 50, tempo: 9, distorcoes: 50, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 0 },
+    { id: 19, grupo: 'Grupo 5', colaborador: 'Valentina Faria', otimizacao: 0, tempo: 2, distorcoes: 100, desempenho: 100, participacao: 100, participacaoDescricao: 'Projeto W', proficiencia: 100 },
+    { id: 20, grupo: 'Grupo 5', colaborador: 'William Azevedo', otimizacao: 100, tempo: 7, distorcoes: 0, desempenho: 100, participacao: 0, participacaoDescricao: '', proficiencia: 50 }
+].map(d => ({ ...d, id: d.id ?? Math.random() }));
 
-const initialNovoColaboradorState = {
+const initialColaboradorState = {
+  id: null,
   grupo: '',
   colaborador: '',
   otimizacao: 0,
@@ -124,8 +125,9 @@ function calcularRanking(dados, limiteOrcamentario) {
 export default function Home() {
   const [colaboradores, setColaboradores] = useState(exemploData);
   const [limiteOrcamentario, setLimiteOrcamentario] = useState(10);
-  const [novoColaborador, setNovoColaborador] = useState(initialNovoColaboradorState);
+  const [formData, setFormData] = useState(initialColaboradorState);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
 
   const rankingData = calcularRanking(colaboradores, limiteOrcamentario);
 
@@ -135,24 +137,40 @@ export default function Home() {
 
   const handleInputChange = (e) => {
     const { id, value } = e.target;
-    setNovoColaborador(prevState => ({
+    setFormData(prevState => ({
       ...prevState,
       [id]: id === 'grupo' || id === 'colaborador' || id === 'participacaoDescricao' ? value : Number(value)
     }));
   };
 
   const handleRadioChange = (id, value) => {
-    setNovoColaborador(prevState => ({
+    setFormData(prevState => ({
       ...prevState,
       [id]: Number(value)
     }));
   };
 
-
-  const handleAddColaborador = () => {
-    setColaboradores(prevColaboradores => [...prevColaboradores, novoColaborador]);
-    setNovoColaborador(initialNovoColaboradorState);
+  const handleFormSubmit = () => {
+    if (isEditMode) {
+      setColaboradores(prev => prev.map(c => c.id === formData.id ? formData : c));
+    } else {
+      setColaboradores(prev => [...prev, { ...formData, id: Math.random() }]);
+    }
     setIsFormOpen(false);
+    setIsEditMode(false);
+    setFormData(initialColaboradorState);
+  };
+
+  const handleOpenAddForm = () => {
+    setIsEditMode(false);
+    setFormData(initialColaboradorState);
+    setIsFormOpen(true);
+  };
+
+  const handleOpenEditForm = (colaborador) => {
+    setIsEditMode(true);
+    setFormData(colaborador);
+    setIsFormOpen(true);
   };
   
   const criterios = [
@@ -220,6 +238,146 @@ export default function Home() {
       </Dialog>
     );
   };
+
+  const ColaboradorForm = () => (
+    <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{isEditMode ? 'Editar Colaborador' : 'Incluir Novo Colaborador'}</DialogTitle>
+        </DialogHeader>
+          <div className="grid gap-6 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="grupo" className="text-right">Grupo</Label>
+              <Input id="grupo" value={formData.grupo} onChange={handleInputChange} className="col-span-3" />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="colaborador" className="text-right">Colaborador</Label>
+              <Input id="colaborador" value={formData.colaborador} onChange={handleInputChange} className="col-span-3" />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="tempo" className="text-right">Tempo de Casa (anos)</Label>
+              <Input id="tempo" type="number" value={formData.tempo} onChange={handleInputChange} className="col-span-3" />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label>Otimização</Label>
+                <InfoPopup criterioIndex={0} />
+              </div>
+              <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(formData.otimizacao)} className="gap-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="100" id="otimizacao-100" />
+                  <Label htmlFor="otimizacao-100">12 meses (Nota 100)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="50" id="otimizacao-50" />
+                  <Label htmlFor="otimizacao-50">6 meses (Nota 50)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="0" id="otimizacao-0" />
+                  <Label htmlFor="otimizacao-0">0 ou 18 meses (Nota 0)</Label>
+                </div>
+              </RadioGroup>
+            </div>
+            
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label>Distorções (defasagem salarial)</Label>
+                <InfoPopup criterioIndex={1} />
+              </div>
+              <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(formData.distorcoes)} className="gap-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="100" id="distorcoes-100" />
+                  <Label htmlFor="distorcoes-100">Existe par com 2 níveis ou mais acima (Nota 100)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="50" id="distorcoes-50" />
+                  <Label htmlFor="distorcoes-50">Existe par com 1 nível acima (Nota 50)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="0" id="distorcoes-0" />
+                  <Label htmlFor="distorcoes-0">Sem pares com níveis acima (Nota 0)</Label>
+                </div>
+              </RadioGroup>
+            </div>
+            
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label>Desempenho (avaliação GDR)</Label>
+                <InfoPopup criterioIndex={2} />
+              </div>
+              <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(formData.desempenho)} className="gap-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="100" id="desempenho-100" />
+                  <Label htmlFor="desempenho-100">Acima ou igual a 75% (Nota 100)</Label>
+                </div>
+                 <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="0" id="desempenho-0" />
+                  <Label htmlFor="desempenho-0">Abaixo de 75% (Nota 0)</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label>Participação (cursos, certificações, projetos)</Label>
+                <InfoPopup criterioIndex={3} />
+              </div>
+              <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(formData.participacao)} className="gap-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="100" id="participacao-100" />
+                  <Label htmlFor="participacao-100">Sim (Nota 100)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="0" id="participacao-0" />
+                  <Label htmlFor="participacao-0">Não (Nota 0)</Label>
+                </div>
+              </RadioGroup>
+              {formData.participacao === 100 && (
+                <div className="grid w-full gap-1.5 mt-2">
+                  <Label htmlFor="participacaoDescricao">Descreva qual:</Label>
+                  <Textarea 
+                    id="participacaoDescricao" 
+                    value={formData.participacaoDescricao} 
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Label>Proficiência e Autonomia</Label>
+                <InfoPopup criterioIndex={4} />
+              </div>
+              <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(formData.proficiencia)} className="gap-2">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="100" id="proficiencia-100" />
+                  <Label htmlFor="proficiencia-100">Sim (Nota 100)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="50" id="proficiencia-50" />
+                  <Label htmlFor="proficiencia-50">Parcialmente (Nota 50)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="0" id="proficiencia-0" />
+                  <Label htmlFor="proficiencia-0">Não (Nota 0)</Label>
+                </div>
+              </RadioGroup>
+            </div>
+          </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="secondary" onClick={() => {
+              setIsFormOpen(false);
+              setIsEditMode(false);
+            }}>Cancelar</Button>
+          </DialogClose>
+          <Button onClick={handleFormSubmit}>{isEditMode ? 'Salvar Alterações' : 'Adicionar'}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 
   return (
     <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
@@ -345,146 +503,10 @@ Incentiva o desenvolvimento contínuo através da participação em cursos, cert
                         />
                       </div>
                       <div className="flex flex-col sm:flex-row gap-2">
-                        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-                          <DialogTrigger asChild>
-                            <Button className="w-full sm:w-auto justify-center">
-                              <Plus className="mr-2 h-4 w-4" />
-                              Incluir Colaborador
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent className="max-h-[90vh] overflow-y-auto">
-                            <DialogHeader>
-                              <DialogTitle>Incluir Novo Colaborador</DialogTitle>
-                            </DialogHeader>
-                              <div className="grid gap-6 py-4">
-                                <div className="grid grid-cols-4 items-center gap-4">
-                                  <Label htmlFor="grupo" className="text-right">Grupo</Label>
-                                  <Input id="grupo" value={novoColaborador.grupo} onChange={handleInputChange} className="col-span-3" />
-                                </div>
-                                <div className="grid grid-cols-4 items-center gap-4">
-                                  <Label htmlFor="colaborador" className="text-right">Colaborador</Label>
-                                  <Input id="colaborador" value={novoColaborador.colaborador} onChange={handleInputChange} className="col-span-3" />
-                                </div>
-                                <div className="grid grid-cols-4 items-center gap-4">
-                                  <Label htmlFor="tempo" className="text-right">Tempo de Casa (anos)</Label>
-                                  <Input id="tempo" type="number" value={novoColaborador.tempo} onChange={handleInputChange} className="col-span-3" />
-                                </div>
-
-                                <div className="space-y-2">
-                                  <div className="flex items-center gap-2">
-                                    <Label>Otimização</Label>
-                                    <InfoPopup criterioIndex={0} />
-                                  </div>
-                                  <RadioGroup onValueChange={(value) => handleRadioChange('otimizacao', value)} value={String(novoColaborador.otimizacao)} className="gap-2">
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="100" id="otimizacao-100" />
-                                      <Label htmlFor="otimizacao-100">12 meses (Nota 100)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="50" id="otimizacao-50" />
-                                      <Label htmlFor="otimizacao-50">6 meses (Nota 50)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="0" id="otimizacao-0" />
-                                      <Label htmlFor="otimizacao-0">0 ou 18 meses (Nota 0)</Label>
-                                    </div>
-                                  </RadioGroup>
-                                </div>
-                                
-                                <div className="space-y-2">
-                                  <div className="flex items-center gap-2">
-                                    <Label>Distorções (defasagem salarial)</Label>
-                                    <InfoPopup criterioIndex={1} />
-                                  </div>
-                                  <RadioGroup onValueChange={(value) => handleRadioChange('distorcoes', value)} value={String(novoColaborador.distorcoes)} className="gap-2">
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="100" id="distorcoes-100" />
-                                      <Label htmlFor="distorcoes-100">Existe par com 2 níveis ou mais acima (Nota 100)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="50" id="distorcoes-50" />
-                                      <Label htmlFor="distorcoes-50">Existe par com 1 nível acima (Nota 50)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="0" id="distorcoes-0" />
-                                      <Label htmlFor="distorcoes-0">Sem pares com níveis acima (Nota 0)</Label>
-                                    </div>
-                                  </RadioGroup>
-                                </div>
-                                
-                                <div className="space-y-2">
-                                  <div className="flex items-center gap-2">
-                                    <Label>Desempenho (avaliação GDR)</Label>
-                                    <InfoPopup criterioIndex={2} />
-                                  </div>
-                                  <RadioGroup onValueChange={(value) => handleRadioChange('desempenho', value)} value={String(novoColaborador.desempenho)} className="gap-2">
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="100" id="desempenho-100" />
-                                      <Label htmlFor="desempenho-100">Acima ou igual a 75% (Nota 100)</Label>
-                                    </div>
-                                     <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="0" id="desempenho-0" />
-                                      <Label htmlFor="desempenho-0">Abaixo de 75% (Nota 0)</Label>
-                                    </div>
-                                  </RadioGroup>
-                                </div>
-
-                                <div className="space-y-2">
-                                  <div className="flex items-center gap-2">
-                                    <Label>Participação (cursos, certificações, projetos)</Label>
-                                    <InfoPopup criterioIndex={3} />
-                                  </div>
-                                  <RadioGroup onValueChange={(value) => handleRadioChange('participacao', value)} value={String(novoColaborador.participacao)} className="gap-2">
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="100" id="participacao-100" />
-                                      <Label htmlFor="participacao-100">Sim (Nota 100)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="0" id="participacao-0" />
-                                      <Label htmlFor="participacao-0">Não (Nota 0)</Label>
-                                    </div>
-                                  </RadioGroup>
-                                  {novoColaborador.participacao === 100 && (
-                                    <div className="grid w-full gap-1.5 mt-2">
-                                      <Label htmlFor="participacaoDescricao">Descreva qual:</Label>
-                                      <Textarea 
-                                        id="participacaoDescricao" 
-                                        value={novoColaborador.participacaoDescricao} 
-                                        onChange={handleInputChange}
-                                      />
-                                    </div>
-                                  )}
-                                </div>
-
-                                <div className="space-y-2">
-                                  <div className="flex items-center gap-2">
-                                    <Label>Proficiência e Autonomia</Label>
-                                    <InfoPopup criterioIndex={4} />
-                                  </div>
-                                  <RadioGroup onValueChange={(value) => handleRadioChange('proficiencia', value)} value={String(novoColaborador.proficiencia)} className="gap-2">
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="100" id="proficiencia-100" />
-                                      <Label htmlFor="proficiencia-100">Sim (Nota 100)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="50" id="proficiencia-50" />
-                                      <Label htmlFor="proficiencia-50">Parcialmente (Nota 50)</Label>
-                                    </div>
-                                    <div className="flex items-center space-x-2">
-                                      <RadioGroupItem value="0" id="proficiencia-0" />
-                                      <Label htmlFor="proficiencia-0">Não (Nota 0)</Label>
-                                    </div>
-                                  </RadioGroup>
-                                </div>
-                              </div>
-                            <DialogFooter>
-                              <DialogClose asChild>
-                                <Button type="button" variant="secondary">Cancelar</Button>
-                              </DialogClose>
-                              <Button onClick={handleAddColaborador}>Adicionar</Button>
-                            </DialogFooter>
-                          </DialogContent>
-                        </Dialog>
+                        <Button className="w-full sm:w-auto justify-center" onClick={handleOpenAddForm}>
+                          <Plus className="mr-2 h-4 w-4" />
+                          Incluir Colaborador
+                        </Button>
 
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
@@ -527,12 +549,16 @@ Incentiva o desenvolvimento contínuo através da participação em cursos, cert
                       <TableBody>
                         {rankingData.map((item) => (
                           <TableRow
-                            key={item.ranking}
+                            key={item.id}
                             className={item.contemplado ? "row-contemplado" : "row-nao-contemplado"}
                           >
                             <TableCell className="font-bold">#{item.ranking}</TableCell>
                             <TableCell>{item.grupo}</TableCell>
-                            <TableCell>{item.colaborador}</TableCell>
+                            <TableCell>
+                                <Button variant="link" onClick={() => handleOpenEditForm(item)} className="p-0 h-auto text-current hover:text-primary">
+                                    {item.colaborador}
+                                </Button>
+                            </TableCell>
                             <TableCell>{item.participacaoDescricao}</TableCell>
                             <TableCell className="font-bold">{item.notaPonderada}</TableCell>
                             <TableCell>{item.tempo}</TableCell>
@@ -590,7 +616,10 @@ Incentiva o desenvolvimento contínuo através da participação em cursos, cert
             </div>
           </TabsContent>
         </Tabs>
+        <ColaboradorForm />
       </div>
     </div>
   );
 }
+
+    
